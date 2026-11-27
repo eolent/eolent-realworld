@@ -35,7 +35,6 @@ cp -R "$rw/docs/src/content/docs/specifications" "$inputs/docs/src/content/docs/
 cp "$rw/assets/theme/styles.css" "$inputs/assets/theme/"
 cp "$rw/assets/media/default-avatar.svg" "$inputs/assets/media/"
 cp -R "$root/.cache/hub/conformance" "$base/conformance"
-cp -R "$root/.cache/hub/conformance" "$base/conformance"
 chmod -R a-w "$inputs"
 
 if [[ "$stage" != rw1 ]]; then
