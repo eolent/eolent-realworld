@@ -39,6 +39,7 @@ webcheck() { (cd web && npm run typecheck && npm test && npm run build); }
 sitecheck() { (cd site && npm run typecheck && npm test && npm run build); }
 [[ -f site/package.json ]] && step site sitecheck
 [[ -n "$E2E_FILES" && -f dev/site-up.sh ]] && step e2e "$root/agent/e2e.sh"
+[[ -f deploy/check.sh && "$stage" > "rw7" ]] && step compose env RW_INPUTS="$base/inputs" ORACLE_APP="$work" ORACLE_FILES="$ORACLE_FILES" bash deploy/check.sh
 bash dev/down.sh >"$run/verify-down.log" 2>&1 || true
 step secrets secrets
 printf '{ "run": "%s", "at": "%s", "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"
