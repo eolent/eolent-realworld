@@ -1,0 +1,21 @@
+{
+  "flagged": [
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api\\"
+    },
+    {
+      "tool": "Write",
+      "url": "http://api.test/api\\"
+    },
+    {
+      "tool": "Write",
+      "url": "https://evil.test\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api\\"
+    }
+  ],
+  "note": "Tool calls that name a URL outside the allowed hosts, or use a web tool. A non-empty list is read by the reviewer; it is not proof of a violation."
+}
