@@ -45,12 +45,14 @@ fi
 
 mkdir -p "$base/bin"
 ln -sf "$root/agent/oracle.sh" "$base/bin/oracle"
+ln -sf "$root/agent/e2e.sh" "$base/bin/e2e"
 export PATH="$base/bin:$PATH"
 export RW_INPUTS="$inputs" ORACLE_APP="$work" ORACLE_LOG="$run/oracle.jsonl" ORACLE_FILES="$(for f in "$root"/agent/stages/rw*.files; do s="$(basename "$f" .files)"; [[ ! "$s" > "$stage" ]] && cat "$f"; done | sort -u | tr '\n' ' ')"
+export E2E_FILES="$(for f in "$root"/agent/stages/rw*.e2e; do s="$(basename "$f" .e2e)"; if [[ ! "$s" > "$stage" ]]; then cat "$f"; fi; done | sort -u | tr '\n' ' ')" RW_CACHE="$root/.cache"
 export EOLENT_CONFORMANCE="$base/conformance" EOLENT_KIT="$root/.cache/kit"
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 DISABLE_TELEMETRY=1
 printf '{ "mcpServers": { "eolent": { "command": "%s", "args": ["mcp"] } } }\n' "$root/.cache/tools/eolent" > "$base/mcp.json"
-{ echo "INPUTS: $inputs"; echo "STAGE: $stage"; echo "ORACLE FILES: $ORACLE_FILES"; echo; cat "$root/agent/brief.md"; echo; cat "$root/agent/stages/$stage.md"; } > "$run/prompt.md"
+{ echo "INPUTS: $inputs"; echo "STAGE: $stage"; echo "ORACLE FILES: $ORACLE_FILES"; [[ -n "$E2E_FILES" ]] && echo "E2E FILES: $E2E_FILES"; echo; cat "$root/agent/brief.md"; echo; cat "$root/agent/stages/$stage.md"; } > "$run/prompt.md"
 
 {
   echo "# Provenance of run $id"

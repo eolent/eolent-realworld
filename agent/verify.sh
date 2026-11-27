@@ -32,8 +32,13 @@ host=$(ls -d src/*.Host/*.Host.csproj 2>/dev/null | head -n 1)
 [[ -n "$host" ]] && step manifests dotnet run --project "$host" -c Release --no-build -- --manifests=check
 step oracle "$root/agent/oracle.sh" --running
 [[ -f dev/conformance.sh ]] && EOLENT_CONFORMANCE="$base/conformance" step conformance bash dev/conformance.sh
+E2E_FILES="$(for f in "$root"/agent/stages/rw*.e2e; do s="$(basename "$f" .e2e)"; if [[ ! "$s" > "$stage" ]]; then cat "$f"; fi; done | sort -u | tr '\n' ' ')"
+export E2E_FILES RW_CACHE="$root/.cache"
 webcheck() { (cd web && npm run typecheck && npm test && npm run build); }
 [[ -f web/package.json ]] && step web webcheck
+sitecheck() { (cd site && npm run typecheck && npm test && npm run build); }
+[[ -f site/package.json ]] && step site sitecheck
+[[ -n "$E2E_FILES" && -f dev/site-up.sh ]] && step e2e "$root/agent/e2e.sh"
 bash dev/down.sh >"$run/verify-down.log" 2>&1 || true
 step secrets secrets
 printf '{ "run": "%s", "at": "%s", "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"
