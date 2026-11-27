@@ -1,0 +1,45 @@
+name: agent-build
+
+# Repeats the full run of the agent (stage rw9) from an empty folder and reports the pass rate. It costs money and the agent is not deterministic, so it is never a merge gate: run it by hand.
+# Needs the secrets ANTHROPIC_API_KEY (the client) and EOLENT_DOTNET_READ_TOKEN (read access to the private eolent-dotnet, until the packages are on nuget.org).
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "How many full runs"
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 600
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hurl
+        run: |
+          curl -fsSL -o hurl.tar.gz https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0/hurl-8.1.0-x86_64-unknown-linux-gnu.tar.gz
+          mkdir -p "$HOME/hurl" && tar xzf hurl.tar.gz -C "$HOME/hurl" --strip-components=1
+          echo "$HOME/hurl/bin" >> "$GITHUB_PATH"
+      - name: The client
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Replay
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EOLENT_DOTNET_SOURCE: https://x-access-token:${{ secrets.EOLENT_DOTNET_READ_TOKEN }}@github.com/eolent/eolent-dotnet.git
+        run: agent/replay.sh "${{ inputs.runs }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-report
+          path: |
+            agent/REPORT.md
+            agent/runs/rw9-*/
