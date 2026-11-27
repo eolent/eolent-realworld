@@ -1,0 +1,31 @@
+
+> realworld-web@0.0.0 typecheck
+> tsc --noEmit
+
+
+> realworld-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.1 /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw5-20261127T200604Z/work/web
+
+
+ Test Files  6 passed (6)
+      Tests  26 passed (26)
+   Start at  21:28:53
+   Duration  1.16s (environment 74%, tests 14%, import 11%, transform 1%)
+
+
+> realworld-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 64 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:   0.26 kB
+dist/assets/index-BKML9wSf.css   22.35 kB │ gzip:   5.22 kB
+dist/assets/index-mss7q8nf.js   353.56 kB │ gzip: 106.90 kB
+
+✓ built in 116ms
