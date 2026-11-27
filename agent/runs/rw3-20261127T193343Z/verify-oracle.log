@@ -1,0 +1,16 @@
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/articles.hurl (17 request(s) in 156 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/auth.hurl (20 request(s) in 211 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/errors_articles.hurl (20 request(s) in 109 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/errors_auth.hurl (23 request(s) in 349 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/errors_profiles.hurl (6 request(s) in 92 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/feed.hurl (12 request(s) in 220 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/pagination.hurl (7 request(s) in 110 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/profiles.hurl (7 request(s) in 180 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw3-20261127T193343Z/inputs/specs/api/hurl/tags.hurl (4 request(s) in 97 ms)
+--------------------------------------------------------------------------------
+Executed files:    9
+Executed requests: 116 (75.6/s)
+Succeeded files:   9 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          1535 ms (0h:0m:1s:535ms)
+
