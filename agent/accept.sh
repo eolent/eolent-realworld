@@ -22,7 +22,7 @@ echo "- $stage: agent/runs/$id (verify: $(grep -o '"[a-z]*": "[a-z]*"' "$run/ver
 mv PROVENANCE.md.new PROVENANCE.md
 git add -A
 # the oracle files of every stage up to this one are what CI runs
-for f in agent/stages/rw*.files; do s="$(basename "$f" .files)"; [[ ! "$s" > "$stage" ]] && cat "$f"; done | sort -u > build/oracle-files.txt
+for f in agent/stages/rw*.files; do s="$(basename "$f" .files)"; if [[ ! "$s" > "$stage" ]]; then cat "$f"; fi; done | sort -u > build/oracle-files.txt
 git add -A
 git commit -q -s -m "$stage: output of agent run $id" -m "The application files are what the run produced, unedited; the run is under agent/runs/$id. See PROVENANCE.md." -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 echo "Committed on branch stage/$stage. Push it and open the pull request."

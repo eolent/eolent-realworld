@@ -9,7 +9,7 @@ base="$(cat "$run/.base")"; work="$base/work"
 stage="${id%%-*}"
 # shellcheck disable=SC1091
 source "$root/.cache/eolent-env.sh"
-export RW_INPUTS="$base/inputs" ORACLE_APP="$work" ORACLE_LOG="$run/verify-oracle.jsonl" ORACLE_FILES="$(tr '\n' ' ' < "$root/agent/stages/$stage.files")"
+export RW_INPUTS="$base/inputs" ORACLE_APP="$work" ORACLE_LOG="$run/verify-oracle.jsonl" ORACLE_FILES="$(for f in "$root"/agent/stages/rw*.files; do s="$(basename "$f" .files)"; [[ ! "$s" > "$stage" ]] && cat "$f"; done | sort -u | tr '\n' ' ')"
 cd "$work" || exit 1
 sln=$(ls *.slnx *.sln 2>/dev/null | head -n 1)
 results=()
