@@ -1,0 +1,53 @@
+{
+  "flagged": [
+    {
+      "tool": "Bash",
+      "url": "https://cdnjs.cloudflare.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://fonts.googleapis.com;"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://cdnjs.cloudflare.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://fonts.gstatic.com;"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/gothinkster/realworld,"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/gothinkster/realworld"
+    },
+    {
+      "tool": "Write",
+      "url": "https://github.com/gothinkster/realworld"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://<your"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://<your"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/api/v1/me/access"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/api/tags"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/api/user"
+    }
+  ],
+  "note": "Tool calls that name a URL outside the allowed hosts, or use a web tool. A non-empty list is read by the reviewer; it is not proof of a violation."
+}
