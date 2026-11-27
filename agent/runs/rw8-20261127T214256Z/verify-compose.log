@@ -1,0 +1,278 @@
+Eolent packages from the local NuGet cache: 21
+
+== Generating throwaway secrets into /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw8-20261127T214256Z/work/deploy/.check/check.env
+
+== docker compose config
+compose refuses an environment without any one of the secrets
+
+== Building and starting the stack (project realworld-check)
+ Image realworld-host:check Building 
+ Image realworld-public:check Building 
+ Image realworld-host:check Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.13kB done
+#1 DONE 0.0s
+
+#2 [host internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.65kB done
+#2 DONE 0.0s
+
+#3 [caddy internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.39kB done
+#3 DONE 0.0s
+
+#4 [migrate context nuget-feed] load .dockerignore
+#4 transferring nuget-feed: 2B done
+#4 DONE 0.0s
+
+#5 [migrate internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#5 DONE 0.4s
+
+#6 [migrate internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-alpine
+#6 DONE 0.4s
+
+#7 [migrate internal] load .dockerignore
+#7 transferring context: 207B done
+#7 DONE 0.0s
+
+#8 [migrate inputs 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d 0.0s done
+#8 DONE 0.0s
+
+#9 [migrate stage-3 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930
+#9 resolve mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930 0.0s done
+#9 DONE 0.0s
+
+#10 [migrate context nuget-feed] load from client
+#10 transferring nuget-feed: 531.74kB 0.0s done
+#10 DONE 0.0s
+
+#11 [migrate internal] load build context
+#11 transferring context: 13.12kB 0.0s done
+#11 DONE 0.0s
+
+#12 [migrate inputs 4/4] RUN mkdir /inputs && find . -type f ( -name '*.csproj' -o -name 'packages.lock.json' -o -name 'Directory.*.props' -o -name 'Directory.*.targets' -o -name 'global.json' -o -name 'nuget.config' -o -path './.nuget-feed/*' ) -exec cp --parents {} /inputs ;
+#12 CACHED
+
+#13 [migrate build 5/7] RUN dotnet restore src/RealWorld.Host -p:RestoreLockedMode=true --source /nuget-feed --source https://api.nuget.org/v3/index.json
+#13 CACHED
+
+#14 [migrate build 3/7] COPY --from=inputs /inputs ./
+#14 CACHED
+
+#15 [migrate stage-3 2/4] WORKDIR /app
+#15 CACHED
+
+#16 [migrate build 2/7] WORKDIR /src
+#16 CACHED
+
+#17 [migrate inputs 2/4] WORKDIR /ctx
+#17 CACHED
+
+#18 [migrate stage-3 3/4] RUN apk add --no-cache krb5-libs
+#18 CACHED
+
+#19 [migrate build 6/7] COPY . .
+#19 CACHED
+
+#20 [migrate inputs 3/4] COPY . .
+#20 CACHED
+
+#21 [migrate build 7/7] RUN dotnet publish src/RealWorld.Host -c Release -o /out --no-restore
+#21 CACHED
+
+#22 [migrate build 4/7] COPY --from=nuget-feed / /nuget-feed/
+#22 CACHED
+
+#23 [migrate stage-3 4/4] COPY --from=build /out .
+#23 CACHED
+
+#24 [host] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:05e4d6ff76abd44f0172744f272af2db58b01dfbe37729ad28e30feecff1ad6f done
+#24 exporting config sha256:1b96dc97ecc69d05a37d967e7b5f2cc73041814fda1516bf0762234b8754cb58 done
+#24 exporting attestation manifest sha256:b4f2765a0ca4cff78f3cbff40d8ff1d774268a6346e6396d8e8e46e4ab746b7a 0.0s done
+#24 exporting manifest list sha256:3958c2cc5da1f45abf20dd43ec5284a2558edd789c5840f2527c467df2810602 done
+#24 naming to docker.io/library/realworld-host:check done
+#24 unpacking to docker.io/library/realworld-host:check done
+#24 DONE 0.0s
+
+#25 [migrate] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:85d19495e293392e5f8159ffb111bcffb1315eb3d38ad5b6881e83739a8e8cb1 done
+#25 exporting config sha256:8e4bd5036118a2cff19603882084c4efecbe83b3d27b07892426a6b3be489d0a done
+#25 exporting attestation manifest sha256:d60f08fd5df5424ab56ecb74782a254e2b5467e02daaa750e8403529d1f57f4b 0.0s done
+#25 exporting manifest list sha256:1cd3e05e5ab8df276325ad6bea4aaee9de7f8009653a619becadbe82a8337b81 done
+#25 naming to docker.io/library/realworld-host:check done
+#25 unpacking to docker.io/library/realworld-host:check done
+#25 DONE 0.1s
+
+#26 [caddy internal] load metadata for docker.io/library/node:24-alpine
+#26 ...
+
+#27 [host] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [migrate] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [caddy internal] load metadata for docker.io/library/caddy:2-alpine
+#29 ...
+
+#26 [caddy internal] load metadata for docker.io/library/node:24-alpine
+#26 DONE 0.8s
+
+#29 [caddy internal] load metadata for docker.io/library/caddy:2-alpine
+#29 DONE 0.8s
+
+#7 [caddy internal] load .dockerignore
+#7 CACHED
+
+#30 [caddy admin 1/7] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#30 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.0s done
+#30 DONE 0.0s
+
+#31 [caddy stage-2 1/4] FROM docker.io/library/caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+#31 resolve docker.io/library/caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 0.0s done
+#31 DONE 0.0s
+
+#32 [caddy internal] load build context
+#32 transferring context: 4.64kB done
+#32 DONE 0.0s
+
+#33 [caddy admin 3/7] COPY web/package.json web/package-lock.json ./
+#33 CACHED
+
+#34 [caddy site 3/7] COPY site/package.json site/package-lock.json ./
+#34 CACHED
+
+#35 [caddy stage-2 3/4] COPY --from=site /site/dist /srv/site
+#35 CACHED
+
+#36 [caddy admin 4/7] COPY web/kit ./kit
+#36 CACHED
+
+#37 [caddy admin 5/7] RUN npm ci --no-audit --no-fund
+#37 CACHED
+
+#38 [caddy admin 2/7] WORKDIR /web
+#38 CACHED
+
+#39 [caddy site 6/7] COPY site/ ./
+#39 CACHED
+
+#40 [caddy site 4/7] COPY site/kit ./kit
+#40 CACHED
+
+#41 [caddy admin 7/7] RUN npm run build
+#41 CACHED
+
+#42 [caddy site 5/7] RUN npm ci --no-audit --no-fund
+#42 CACHED
+
+#43 [caddy stage-2 2/4] COPY deploy/public/Caddyfile /etc/caddy/Caddyfile
+#43 CACHED
+
+#44 [caddy site 7/7] RUN VITE_API_URL="/api" npm run build
+#44 CACHED
+
+#45 [caddy site 2/7] WORKDIR /site
+#45 CACHED
+
+#46 [caddy admin 6/7] COPY web/ ./
+#46 CACHED
+
+#47 [caddy stage-2 4/4] COPY --from=admin /web/dist /srv/admin
+#47 CACHED
+
+#48 [caddy] exporting to image
+#48 exporting layers done
+#48 exporting manifest sha256:9b372d8b2dfbed3fc92db94ee04b78b16ea6ec0e8d2ada3a7570d9e25a990291 done
+#48 exporting config sha256:255c186a7bb66fd881deee6d1109ebaaf405d27af2f0fd4261a4f3da2f684c79 done
+#48 exporting attestation manifest sha256:47338de33055e345a186f5d95f558d4f5faf47e2f6434113ebd08836255dfd4d 0.0s done
+#48 exporting manifest list sha256:b20e07011a061807643c6285fd41702c6b1f70953f338c565131f2eac26edeab done
+#48 naming to docker.io/library/realworld-public:check done
+#48 unpacking to docker.io/library/realworld-public:check done
+#48 DONE 0.1s
+
+#49 [caddy] resolving provenance for metadata file
+#49 DONE 0.0s
+ Image realworld-host:check Built 
+ Image realworld-host:check Built 
+ Image realworld-public:check Built 
+ Network realworld-check_default Creating 
+ Network realworld-check_default Created 
+ Volume realworld-check_caddy-data Creating 
+ Volume realworld-check_caddy-data Created 
+ Volume realworld-check_caddy-config Creating 
+ Volume realworld-check_caddy-config Created 
+ Volume realworld-check_postgres-data Creating 
+ Volume realworld-check_postgres-data Created 
+ Container realworld-check-postgres-1 Creating 
+ Container realworld-check-postgres-1 Created 
+ Container realworld-check-migrate-1 Creating 
+ Container realworld-check-migrate-1 Created 
+ Container realworld-check-host-1 Creating 
+ Container realworld-check-host-1 Created 
+ Container realworld-check-caddy-1 Creating 
+ Container realworld-check-caddy-1 Created 
+ Container realworld-check-postgres-1 Starting 
+ Container realworld-check-postgres-1 Started 
+ Container realworld-check-postgres-1 Waiting 
+ Container realworld-check-postgres-1 Healthy 
+ Container realworld-check-migrate-1 Starting 
+ Container realworld-check-migrate-1 Started 
+ Container realworld-check-postgres-1 Waiting 
+ Container realworld-check-migrate-1 Waiting 
+ Container realworld-check-postgres-1 Healthy 
+ Container realworld-check-migrate-1 Exited 
+ Container realworld-check-host-1 Starting 
+ Container realworld-check-host-1 Started 
+ Container realworld-check-host-1 Waiting 
+ Container realworld-check-host-1 Healthy 
+ Container realworld-check-caddy-1 Starting 
+ Container realworld-check-caddy-1 Started 
+ Container realworld-check-postgres-1 Waiting 
+ Container realworld-check-migrate-1 Waiting 
+ Container realworld-check-host-1 Waiting 
+ Container realworld-check-caddy-1 Waiting 
+ Container realworld-check-migrate-1 Exited 
+ Container realworld-check-host-1 Healthy 
+ Container realworld-check-postgres-1 Healthy 
+ Container realworld-check-caddy-1 Healthy 
+
+== Waiting until it answers on http://127.0.0.1:18080
+ok  the site
+ok  a deep link of the site
+ok  the RealWorld surface without a token
+ok  the native API without a token
+ok  /health is not public
+ok  the admin
+ok  /api on the admin's address
+ok  the host is ready (Production, migrations applied)
+
+== The Hurl suite against http://127.0.0.1:18080
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/articles.hurl (17 request(s) in 440 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/auth.hurl (20 request(s) in 268 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/comments.hurl (13 request(s) in 197 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/errors_articles.hurl (20 request(s) in 134 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/errors_auth.hurl (23 request(s) in 384 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/errors_authorization.hurl (9 request(s) in 200 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/errors_comments.hurl (10 request(s) in 104 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/errors_profiles.hurl (6 request(s) in 99 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/favorites.hurl (9 request(s) in 152 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/feed.hurl (12 request(s) in 262 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/pagination.hurl (7 request(s) in 116 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/profiles.hurl (7 request(s) in 190 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw8-20261127T214256Z/inputs/specs/api/hurl/tags.hurl (4 request(s) in 98 ms)
+--------------------------------------------------------------------------------
+Executed files:    13
+Executed requests: 157 (58.6/s)
+Succeeded files:   13 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          2680 ms (0h:0m:2s:680ms)
+
+
+== Stopping the stack and removing its volumes
+
+== PASS
