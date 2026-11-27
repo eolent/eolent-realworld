@@ -1,0 +1,12 @@
+Test run for /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw1-20261127T184719Z/work/tests/RealWorld.Conduit.Tests/bin/Release/net10.0/RealWorld.Conduit.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw1-20261127T184719Z/work/tests/RealWorld.Architecture.Tests/bin/Release/net10.0/RealWorld.Architecture.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw1-20261127T184719Z/work/tests/RealWorld.Host.Tests/bin/Release/net10.0/RealWorld.Host.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 81 ms - RealWorld.Architecture.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 2 s - RealWorld.Conduit.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    28, Skipped:     0, Total:    28, Duration: 6 s - RealWorld.Host.Tests.dll (net10.0)
