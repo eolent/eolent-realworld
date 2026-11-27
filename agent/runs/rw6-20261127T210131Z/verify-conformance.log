@@ -1,0 +1,71 @@
+▶ API conventions
+  ✔ a list returns the envelope with items (34.20375ms)
+  ✔ following nextCursor returns every item once (2578.220959ms)
+  ✔ a limit outside 1 to 200 is a validation error for the parameter (1.678459ms)
+  ✔ totalCount is present only when includeTotal is true (14.732667ms)
+  ✔ a declared sort property is accepted and an undeclared one is rejected (5.551833ms)
+  ﹣ concurrency (0.066875ms) # not available in this run: cap:concurrency
+  ▶ idempotency
+    ✔ the same key and body return the original result, another body returns 422 (44.305166ms)
+  ✔ idempotency (44.397042ms)
+✔ API conventions (2778.781ms)
+▶ audit
+  ✔ a create produces an entry with the actor, tenant, resource and trace id (122.147333ms)
+  ✔ an update records exactly the changed property with its old and new value (25.298333ms)
+  ✔ a refused request produces a denied entry, and the response is the same 403 (208.039125ms)
+  ﹣ a host principal acting within a tenant produces a tenantSwitch entry for that tenant (0.081083ms) # not available in this run: hostSwitch
+  ✔ a refused tenant switch produces a denied tenantSwitch entry in the named tenant's log (205.373125ms)
+  ✔ another tenant cannot see the entry, and its identifier looks like a nonexistent one (20.491958ms)
+  ✔ the log has no operation that creates, changes or deletes an entry (4.872375ms)
+✔ audit (587.113042ms)
+▶ fixed tenant
+  ﹣ a host principal with the switching permission needs no tenant signal (0.893917ms) # not available in this run: hostSwitch
+  ✔ a host principal without the switching permission is refused (52.291125ms)
+  ✔ a tenant principal's header naming another tenant is still a mismatch (4.199833ms)
+✔ fixed tenant (57.989042ms)
+▶ localization
+  ✔ an error is localized by Accept-Language and the code does not change (58.052ms)
+  ✔ an unsupported language falls back and still names the language used (4.177375ms)
+  ✔ the resources operation serves the culture, with a region falling back to its language (31.788541ms)
+  ✔ the resources operation needs no authentication and rejects a malformed culture (4.222625ms)
+✔ localization (99.201917ms)
+▶ permissions
+  ✔ a caller without the permission of a change is refused with 403 Forbidden (59.292125ms)
+  ✔ a caller without the permission of a read is refused with 403 Forbidden (7.597125ms)
+  ✔ the 403 does not name the missing permission (9.025334ms)
+  ✔ a caller with the permission succeeds (13.606125ms)
+  ✔ an unauthenticated request is 401 before any permission check (2.287625ms)
+  ✔ the access endpoint lists the caller's own permissions, sorted, and is not cacheable (10.556541ms)
+  ✔ the access endpoint of a caller without the permission does not list it (1.497084ms)
+✔ permissions (104.719792ms)
+▶ problem details
+  ✔ an unknown path returns 404 problem details (54.841125ms)
+  ✔ a disallowed method returns 405 with an Allow header (10.655708ms)
+  ✔ an unauthenticated request returns 401 with WWW-Authenticate: Bearer (4.325458ms)
+  ✔ a malformed body returns a validation error with a Malformed item (9.648833ms)
+  ✔ a body with missing required fields returns validation items (7.182292ms)
+  ✔ an unsupported filter property returns an UnknownValue item for the parameter (7.40675ms)
+  ✔ an error response carries the trace id of the request's traceparent (2.420042ms)
+✔ problem details (97.463042ms)
+▶ tenancy isolation
+  ✔ a tenant can read its own entity (18.213917ms)
+  ✔ another tenant's entity looks exactly like a nonexistent one (18.195958ms)
+  ✔ another tenant cannot list the entity (14.021375ms)
+  ✔ the owner tenant sees the entity in its list (59.752667ms)
+  ✔ a tenant header that differs from the token is a tenant mismatch (1.218042ms)
+  ✔ a tenant header naming a nonexistent tenant is also a tenant mismatch (1.118ms)
+  ✔ a tenant header equal to the token's tenant is accepted (6.127875ms)
+  ✔ a tenant header that is not a UUID is a validation error (1.077375ms)
+  ﹣ a host principal without a tenant context gets TenantRequired (0.093333ms) # the deployment has a fixed tenant
+  ✔ a host principal without the switching permission cannot send a tenant header (1.303458ms)
+  ✔ a host principal naming a nonexistent tenant also gets Forbidden (0.867083ms)
+  ﹣ a host principal with the switching permission needs a tenant, and acts within the one it names (0.0645ms) # not available in this run: hostSwitch
+✔ tenancy isolation (180.25675ms)
+ℹ tests 46
+ℹ suites 9
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 2833.430417
