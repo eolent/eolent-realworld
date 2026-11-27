@@ -1,0 +1,2 @@
+{"at": "2026-11-27T22:23:15+0100", "files": ["articles", "auth", "comments", "errors_articles", "errors_auth", "errors_authorization", "errors_comments", "errors_profiles", "favorites", "feed", "pagination", "profiles", "tags"], "status": "green", "seconds": 3, "executed": 13, "succeeded": 13, "failed": 0}
+{"at": "2026-11-27T22:25:39+0100", "suite": "e2e", "files": ["auth", "error-handling", "health", "navigation", "url-navigation", "user-fetch-errors"], "status": "green", "seconds": 132, "passed": 81}

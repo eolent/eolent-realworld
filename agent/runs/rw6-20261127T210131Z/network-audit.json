@@ -1,0 +1,85 @@
+{
+  "flagged": [
+    {
+      "tool": "Bash",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700|Lora:400,700\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://api.test/api\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://api.test/api\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://api.test/api\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://api.test/api/tags\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://api.test/api\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/me.png\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/me.png\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://api.test/api\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://evil.example\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://evil.example\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    }
+  ],
+  "note": "Tool calls that name a URL outside the allowed hosts, or use a web tool. A non-empty list is read by the reviewer; it is not proof of a violation."
+}

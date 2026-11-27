@@ -1,0 +1,16 @@
+  RealWorld.Conduit.Contracts -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Conduit/RealWorld.Conduit.Contracts/bin/Release/net10.0/RealWorld.Conduit.Contracts.dll
+  RealWorld.Conduit.Domain -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Conduit/RealWorld.Conduit.Domain/bin/Release/net10.0/RealWorld.Conduit.Domain.dll
+  RealWorld.Conduit.Application -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Conduit/RealWorld.Conduit.Application/bin/Release/net10.0/RealWorld.Conduit.Application.dll
+  RealWorld.Conduit.Infrastructure -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Conduit/RealWorld.Conduit.Infrastructure/bin/Release/net10.0/RealWorld.Conduit.Infrastructure.dll
+  RealWorld.Conduit.Api -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Conduit/RealWorld.Conduit.Api/bin/Release/net10.0/RealWorld.Conduit.Api.dll
+  RealWorld.Conduit -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Conduit/RealWorld.Conduit/bin/Release/net10.0/RealWorld.Conduit.dll
+  RealWorld.Conduit.Tests -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/tests/RealWorld.Conduit.Tests/bin/Release/net10.0/RealWorld.Conduit.Tests.dll
+  RealWorld.Host -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/src/RealWorld.Host/bin/Release/net10.0/RealWorld.Host.dll
+  RealWorld.Host.Tests -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/tests/RealWorld.Host.Tests/bin/Release/net10.0/RealWorld.Host.Tests.dll
+  RealWorld.Architecture.Tests -> /private/var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/eolent-realworld-rw6-20261127T210131Z/work/tests/RealWorld.Architecture.Tests/bin/Release/net10.0/RealWorld.Architecture.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.62
