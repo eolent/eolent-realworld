@@ -52,6 +52,7 @@ Anything you need and cannot find in these is a **finding**: write it in `FINDIN
 - Warnings are errors; the architecture tests pass; `--manifests=check` passes for every module.
 - Tests of your own for what the Hurl files do not cover and the constraints above require (each rule of 4 to 7 has a test).
 - The application must start with `dev/up.sh` (PostgreSQL in Docker, migrations applied, the host on `http://localhost:8000` once it answers) and stop with `dev/down.sh`; both are yours to write, idempotent, and write nothing outside the application folder.
+- Tests that need the database may expect `dev/up.sh` to be running (the harness and CI start it before the tests); say so in `NOTES.md`.
 - Commit nothing; do not run `git init`; the harness commits.
 
 ## Notes you keep (committed beside the code)

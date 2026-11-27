@@ -25,10 +25,13 @@ secrets() {
 }
 step restore dotnet restore "$sln"
 step build dotnet build "$sln" --no-restore -c Release -warnaserror
+# the application starts with dev/up.sh (PostgreSQL and the host); tests that need the database expect it up
+bash dev/up.sh >"$run/verify-up.log" 2>&1 || { results+=("\"up\": \"fail\""); overall=1; }
 step test dotnet test "$sln" --no-build -c Release
 host=$(ls -d src/*.Host/*.Host.csproj 2>/dev/null | head -n 1)
 [[ -n "$host" ]] && step manifests dotnet run --project "$host" -c Release --no-build -- --manifests=check
-step oracle "$root/agent/oracle.sh"
+step oracle "$root/agent/oracle.sh" --running
+bash dev/down.sh >"$run/verify-down.log" 2>&1 || true
 step secrets secrets
 printf '{ "run": "%s", "at": "%s", "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"
 cat "$run/verify.json"

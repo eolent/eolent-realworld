@@ -22,7 +22,7 @@ git -C "$cache/hub" rev-parse HEAD | sed 's/^/eolent\/eolent@/' > "$cache/hub/SO
 export DOTNET_CLI_HOME="$cache/home" NUGET_PACKAGES="$cache/packages" DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 mkdir -p "$cache/feed" "$cache/home"
 version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$src/Directory.Build.props" | head -n 1)
-(cd "$src" && dotnet restore Eolent.sln >/dev/null && dotnet build Eolent.sln --no-restore -c Release -p:EolentHubPath="$cache/hub" >"$cache/pack.log" 2>&1 && dotnet pack Eolent.sln -c Release --no-build -o "$cache/feed" >>"$cache/pack.log" 2>&1) || { tail -n 30 "$cache/pack.log"; exit 1; }
+(cd "$src" && dotnet restore Eolent.sln >/dev/null && dotnet build Eolent.sln --no-restore -c Release -p:EolentHubPath="$cache/hub" >"$cache/pack.log" 2>&1 && dotnet pack Eolent.sln -c Release --no-build -p:EolentHubPath="$cache/hub" -o "$cache/feed" >>"$cache/pack.log" 2>&1) || { tail -n 30 "$cache/pack.log"; exit 1; }
 dotnet new install "$src/templates/eolent-saas" "$src/templates/eolent-module" "$src/templates/eolent-web" >/dev/null
 dotnet tool install Eolent.Cli --tool-path "$cache/tools" --add-source "$cache/feed" --version "$version" >/dev/null
 dotnet tool install dotnet-ef --tool-path "$cache/tools" >/dev/null
