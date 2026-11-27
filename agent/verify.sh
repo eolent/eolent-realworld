@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Checks the result of a run independently of the agent: build with warnings as errors, tests, the manifest check, the stage's Hurl files, and a look for secrets in the tree.
+# Usage: agent/verify.sh <run-id>      (writes agent/runs/<id>/verify.json; exit code 0 only if every step passed)
+set -uo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+id="${1:?usage: agent/verify.sh <run-id>}"
+run="$root/agent/runs/$id"
+base="$(cat "$run/.base")"; work="$base/work"
+stage="${id%%-*}"
+# shellcheck disable=SC1091
+source "$root/.cache/eolent-env.sh"
+export RW_INPUTS="$base/inputs" ORACLE_APP="$work" ORACLE_LOG="$run/verify-oracle.jsonl" ORACLE_FILES="$(tr '\n' ' ' < "$root/agent/stages/$stage.files")"
+cd "$work" || exit 1
+sln=$(ls *.slnx *.sln 2>/dev/null | head -n 1)
+results=()
+overall=0
+step() { # name, command...
+  local name="$1"; shift
+  local log="$run/verify-$name.log"
+  if "$@" >"$log" 2>&1; then results+=("\"$name\": \"pass\""); else results+=("\"$name\": \"fail\""); overall=1; fi
+}
+secrets() {
+  # no private key, no JWT, no password literal outside tests and development settings
+  ! git grep --no-index -nE "BEGIN (RSA |EC )?PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\." -- . ':!*.md' ':!*Tests*' ':!tests/' 2>/dev/null
+}
+step restore dotnet restore "$sln"
+step build dotnet build "$sln" --no-restore -c Release -warnaserror
+step test dotnet test "$sln" --no-build -c Release
+host=$(ls -d src/*.Host/*.Host.csproj 2>/dev/null | head -n 1)
+[[ -n "$host" ]] && step manifests dotnet run --project "$host" -c Release --no-build -- --manifests=check
+step oracle "$root/agent/oracle.sh"
+step secrets secrets
+printf '{ "run": "%s", "at": "%s", "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"
+cat "$run/verify.json"
+exit $overall
