@@ -31,6 +31,9 @@ step test dotnet test "$sln" --no-build -c Release
 host=$(ls -d src/*.Host/*.Host.csproj 2>/dev/null | head -n 1)
 [[ -n "$host" ]] && step manifests dotnet run --project "$host" -c Release --no-build -- --manifests=check
 step oracle "$root/agent/oracle.sh" --running
+[[ -f dev/conformance.sh ]] && EOLENT_CONFORMANCE="$base/conformance" step conformance bash dev/conformance.sh
+webcheck() { (cd web && npm run typecheck && npm test && npm run build); }
+[[ -f web/package.json ]] && step web webcheck
 bash dev/down.sh >"$run/verify-down.log" 2>&1 || true
 step secrets secrets
 printf '{ "run": "%s", "at": "%s", "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"

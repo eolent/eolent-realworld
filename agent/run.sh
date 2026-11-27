@@ -18,6 +18,7 @@ claude="${CLAUDE_BIN:-$(command -v claude || true)}"
 [[ -f "$root/agent/stages/$stage.md" ]] || { echo "No stage $stage."; exit 1; }
 "$root/build/fetch-realworld.sh" >/dev/null
 "$root/build/pack-eolent.sh" >/dev/null
+if [[ -f "$root/build/eolent-react-ref.txt" ]]; then "$root/build/pack-kit.sh" >/dev/null; fi
 # shellcheck disable=SC1091
 source "$root/.cache/eolent-env.sh"
 
@@ -33,6 +34,7 @@ cp -R "$rw/specs/e2e" "$inputs/specs/e2e"
 cp -R "$rw/docs/src/content/docs/specifications" "$inputs/docs/src/content/docs/specifications"
 cp "$rw/assets/theme/styles.css" "$inputs/assets/theme/"
 cp "$rw/assets/media/default-avatar.svg" "$inputs/assets/media/"
+cp -R "$root/.cache/hub/conformance" "$base/conformance"
 chmod -R a-w "$inputs"
 
 if [[ "$stage" != rw1 ]]; then
@@ -45,6 +47,7 @@ mkdir -p "$base/bin"
 ln -sf "$root/agent/oracle.sh" "$base/bin/oracle"
 export PATH="$base/bin:$PATH"
 export RW_INPUTS="$inputs" ORACLE_APP="$work" ORACLE_LOG="$run/oracle.jsonl" ORACLE_FILES="$(for f in "$root"/agent/stages/rw*.files; do s="$(basename "$f" .files)"; [[ ! "$s" > "$stage" ]] && cat "$f"; done | sort -u | tr '\n' ' ')"
+export EOLENT_CONFORMANCE="$base/conformance" EOLENT_KIT="$root/.cache/kit"
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 DISABLE_TELEMETRY=1
 printf '{ "mcpServers": { "eolent": { "command": "%s", "args": ["mcp"] } } }\n' "$root/.cache/tools/eolent" > "$base/mcp.json"
 { echo "INPUTS: $inputs"; echo "STAGE: $stage"; echo "ORACLE FILES: $ORACLE_FILES"; echo; cat "$root/agent/brief.md"; echo; cat "$root/agent/stages/$stage.md"; } > "$run/prompt.md"
@@ -71,6 +74,6 @@ python3 "$root/agent/lib/harness.py" drive --raw "$raw" --cwd "$work" --timeout 
   "$claude" -p "$(cat "$run/prompt.md")" --model "$model" --output-format stream-json --verbose \
   --mcp-config "$base/mcp.json" --strict-mcp-config --setting-sources project --disable-slash-commands \
   --tools "Bash,Read,Write,Edit,Glob,Grep" --allowedTools "Bash" "Read" "Write" "Edit" "Glob" "Grep" "mcp__eolent" \
-  --permission-mode bypassPermissions --add-dir "$inputs" --max-budget-usd "$budget" || true
+  --permission-mode bypassPermissions --add-dir "$inputs" --add-dir "$base/conformance" --add-dir "$root/.cache/kit" --max-budget-usd "$budget" || true
 python3 "$root/agent/lib/harness.py" finish --run "$run" --raw "$raw"
 echo "Finished $id. Check it: agent/verify.sh $id   then: agent/accept.sh $id"
