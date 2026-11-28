@@ -1,0 +1,88 @@
+up: the host already answers on http://localhost:8000
+site-up: the site answers on http://localhost:3000 (API https://api.realworld.show/api)
+seed: johndoe and janedoe with their articles and a comment are in place
+  ✓   83 [chromium] › e2e/null-fields.spec.ts:152:3 › Null/Empty Image and Bio Handling › author avatars should render on other user articles in feed (1.4s)
+  ✓   84 [chromium] › e2e/settings.spec.ts:20:3 › Settings - Profile Updates › should update bio only (882ms)
+  ✓   85 [chromium] › e2e/settings.spec.ts:68:3 › Settings - Profile Updates › should update image only (883ms)
+  ✓   86 [chromium] › e2e/settings.spec.ts:107:3 › Settings - Profile Updates › should update bio and image together (895ms)
+  ✓   87 [chromium] › e2e/settings.spec.ts:150:3 › Settings - Profile Updates › should display updated bio on profile page (925ms)
+  ✓   88 [chromium] › e2e/settings.spec.ts:175:3 › Settings - Profile Updates › should display updated image on profile page (902ms)
+  ✓   89 [chromium] › e2e/settings.spec.ts:200:3 › Settings - Profile Updates › should preserve username in navbar after update (926ms)
+  ✓   90 [chromium] › e2e/settings.spec.ts:225:3 › Settings - Profile Updates › should allow navigation to settings again after update (966ms)
+  ✓   91 [chromium] › e2e/social.spec.ts:22:3 › Social Features › should follow and unfollow a user (987ms)
+  ✓   92 [chromium] › e2e/social.spec.ts:45:3 › Social Features › should view own profile (874ms)
+  ✓   93 [chromium] › e2e/social.spec.ts:62:3 › Social Features › should view other user profile (894ms)
+  ✓   94 [chromium] › e2e/social.spec.ts:97:3 › Social Features › should display user articles on profile (1.0s)
+  ✓   95 [chromium] › e2e/social.spec.ts:115:3 › Social Features › should display favorited articles on profile (1.1s)
+  ✓   96 [chromium] › e2e/social.spec.ts:153:3 › Social Features › should display followed users articles in feed (1.0s)
+  ✓   97 [chromium] › e2e/url-navigation.spec.ts:13:3 › URL-based Navigation (Realworld Issue #691) › / should show Global Feed for everyone (1.2s)
+  ✓   98 [chromium] › e2e/url-navigation.spec.ts:23:3 › URL-based Navigation (Realworld Issue #691) › /?feed=following should show Your Feed (authenticated) (1.4s)
+  ✓   99 [chromium] › e2e/url-navigation.spec.ts:33:3 › URL-based Navigation (Realworld Issue #691) › /?feed=following should redirect to /login when not authenticated (1.2s)
+  ✓  100 [chromium] › e2e/url-navigation.spec.ts:39:3 › URL-based Navigation (Realworld Issue #691) › /tag/:tag should filter by tag (1.2s)
+  ✓  101 [chromium] › e2e/url-navigation.spec.ts:52:3 › URL-based Navigation (Realworld Issue #691) › tabs should have correct href attributes (1.4s)
+  ✓  102 [chromium] › e2e/url-navigation.spec.ts:65:3 › URL-based Navigation (Realworld Issue #691) › clicking Your Feed should navigate to /?feed=following (1.4s)
+  ✓  103 [chromium] › e2e/url-navigation.spec.ts:77:3 › URL-based Navigation (Realworld Issue #691) › clicking Global Feed should navigate to / (1.4s)
+  ✓  104 [chromium] › e2e/url-navigation.spec.ts:90:3 › URL-based Navigation (Realworld Issue #691) › empty Your Feed shows helpful message with link to Global Feed (1.4s)
+  ✓  105 [chromium] › e2e/url-navigation.spec.ts:111:3 › Pagination › pagination should update URL with ?page=N (3.3s)
+  ✓  106 [chromium] › e2e/url-navigation.spec.ts:137:3 › Pagination › should load correct page when navigating directly to ?page=N (3.3s)
+  ✓  107 [chromium] › e2e/url-navigation.spec.ts:160:3 › Pagination › pagination URL preserves feed=following parameter (1.4s)
+  ✓  108 [chromium] › e2e/url-navigation.spec.ts:182:3 › Pagination › pagination should work with /tag/:tag (3.3s)
+  ✓  109 [chromium] › e2e/url-navigation.spec.ts:206:3 › Pagination › page should reset when switching feeds (3.4s)
+  ✓  110 [chromium] › e2e/url-navigation.spec.ts:234:3 › Pagination › tag pagination shows correct articles per page (3.8s)
+  ✓  111 [chromium] › e2e/user-fetch-errors.spec.ts:21:3 › User Fetch Errors on App Initialization - 4XX (should logout) › should handle 400 Bad Request on /api/user (194ms)
+  ✓  112 [chromium] › e2e/user-fetch-errors.spec.ts:45:3 › User Fetch Errors on App Initialization - 4XX (should logout) › should handle 401 Unauthorized on /api/user (181ms)
+  ✓  113 [chromium] › e2e/user-fetch-errors.spec.ts:71:3 › User Fetch Errors on App Initialization - 4XX (should logout) › should handle 403 Forbidden on /api/user (174ms)
+  ✓  114 [chromium] › e2e/user-fetch-errors.spec.ts:93:3 › User Fetch Errors on App Initialization - 4XX (should logout) › should handle 404 Not Found on /api/user (172ms)
+  ✓  115 [chromium] › e2e/user-fetch-errors.spec.ts:117:3 › User Fetch Errors on App Initialization - 5XX (should enter unavailable mode) › should handle 500 Internal Server Error on /api/user (183ms)
+  ✓  116 [chromium] › e2e/user-fetch-errors.spec.ts:138:3 › User Fetch Errors on App Initialization - 5XX (should enter unavailable mode) › should allow browsing app in unavailable mode and persist token across reloads (290ms)
+  ✓  117 [chromium] › e2e/user-fetch-errors.spec.ts:179:3 › User Fetch Errors on App Initialization - 5XX (should enter unavailable mode) › should handle network timeout on /api/user (177ms)
+  ✓  118 [chromium] › e2e/user-fetch-errors.spec.ts:196:3 › User Fetch Errors on App Initialization - 5XX (should enter unavailable mode) › should handle network failure on /api/user (181ms)
+  ✓  119 [chromium] › e2e/user-fetch-errors.spec.ts:213:3 › User Fetch Errors on App Initialization - 5XX (should enter unavailable mode) › should handle empty response on /api/user (180ms)
+  ✓  120 [chromium] › e2e/user-fetch-errors.spec.ts:230:3 › User Fetch Errors on App Initialization - 5XX (should enter unavailable mode) › should handle malformed JSON on /api/user (200ms)
+  ✓  121 [chromium] › e2e/user-fetch-errors.spec.ts:260:3 › User Fetch Errors - Protected Routes › should redirect from /settings on 401 (178ms)
+  ✓  122 [chromium] › e2e/user-fetch-errors.spec.ts:274:3 › User Fetch Errors - Protected Routes › should redirect from /editor on 401 (147ms)
+  ✓  123 [chromium] › e2e/user-fetch-errors.spec.ts:288:3 › User Fetch Errors - Protected Routes › should handle 500 on loading /settings gracefully (155ms)
+  ✓  124 [chromium] › e2e/user-fetch-errors.spec.ts:301:3 › User Fetch Errors - Protected Routes › should handle network error on /settings gracefully (155ms)
+  ✓  125 [chromium] › e2e/xss-security.spec.ts:136:5 › @security XSS Security - Image URL Injection (Direct API) › should prevent XSS via onerror attribute injection (1.8s)
+  ✓  126 [chromium] › e2e/xss-security.spec.ts:136:5 › @security XSS Security - Image URL Injection (Direct API) › should prevent XSS via onerror with javascript protocol (1.8s)
+  ✓  127 [chromium] › e2e/xss-security.spec.ts:136:5 › @security XSS Security - Image URL Injection (Direct API) › should prevent XSS via onload attribute injection (1.8s)
+  ✓  128 [chromium] › e2e/xss-security.spec.ts:136:5 › @security XSS Security - Image URL Injection (Direct API) › should prevent XSS via javascript protocol in src (1.8s)
+  ✓  129 [chromium] › e2e/xss-security.spec.ts:136:5 › @security XSS Security - Image URL Injection (Direct API) › should prevent XSS via data URI with script (1.8s)
+  ✓  130 [chromium] › e2e/xss-security.spec.ts:164:3 › @security XSS Security - Image URL Injection (Direct API) › should safely render malicious payload in navbar image (2.3s)
+  ✓  131 [chromium] › e2e/xss-security.spec.ts:186:3 › @security XSS Security - Image URL Injection (Direct API) › should safely render malicious payload in article comments (1.8s)
+  ✓  132 [chromium] › e2e/xss-security.spec.ts:222:5 › @security XSS Security - Article Description in Feed (Direct API) › should sanitize script tag in article description (1.8s)
+  ✓  133 [chromium] › e2e/xss-security.spec.ts:222:5 › @security XSS Security - Article Description in Feed (Direct API) › should sanitize img onerror in article description (1.8s)
+  ✓  134 [chromium] › e2e/xss-security.spec.ts:222:5 › @security XSS Security - Article Description in Feed (Direct API) › should sanitize svg onload in article description (1.8s)
+  ✓  135 [chromium] › e2e/xss-security.spec.ts:258:5 › @security XSS Security - Article Body Markdown (Direct API) › should sanitize script tag in article body (1.8s)
+  ✓  136 [chromium] › e2e/xss-security.spec.ts:258:5 › @security XSS Security - Article Body Markdown (Direct API) › should sanitize img onerror in article body (1.8s)
+  ✓  137 [chromium] › e2e/xss-security.spec.ts:258:5 › @security XSS Security - Article Body Markdown (Direct API) › should sanitize svg onload in article body (1.8s)
+  ✓  138 [chromium] › e2e/xss-security.spec.ts:258:5 › @security XSS Security - Article Body Markdown (Direct API) › should sanitize iframe srcdoc in article body (1.8s)
+  ✓  139 [chromium] › e2e/xss-security.spec.ts:258:5 › @security XSS Security - Article Body Markdown (Direct API) › should sanitize anchor javascript href in article body (1.8s)
+  ✓  140 [chromium] › e2e/xss-security.spec.ts:258:5 › @security XSS Security - Article Body Markdown (Direct API) › should sanitize event handler in div in article body (1.8s)
+
+  140 passed (2.1m)
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/null-fields.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/playwright.base.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/navigation.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/social.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/error-handling.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/auth.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/comments.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/settings.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/user-fetch-errors.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/SELECTORS.md: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/xss-security.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/articles.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/url-navigation.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/comments.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/articles.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/debug.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/setup.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/api.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/profile.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/config.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers/auth.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/helpers: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e/health.spec.ts: Permission denied
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc/e2e: Directory not empty
+rm: /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T/tmp.Z78JBv9qCc: Directory not empty

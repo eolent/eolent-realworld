@@ -1,0 +1,89 @@
+{
+  "flagged": [
+    {
+      "tool": "Bash",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700|Lora:400,700\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/me.jpg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/me.jpg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://fonts.googleapis.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://cdnjs.cloudflare.com;"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://fonts.gstatic.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://cdnjs.cloudflare.com;"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://collector:4317\\n#OTEL_SERVICE_NAME=realworld\\nEOF\\nrm"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/realworld-apps/realworld,"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://<machine"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/realworld-apps/realworld"
+    }
+  ],
+  "note": "Tool calls that name a URL outside the allowed hosts, or use a web tool. A non-empty list is read by the reviewer; it is not proof of a violation."
+}

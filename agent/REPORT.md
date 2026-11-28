@@ -25,28 +25,34 @@ Stage runs were allowed logged interventions; none was needed in the agent's wor
 | rw9-20261127T225115Z | 27.17 | 66 | 235 | 234 | all pass | none |
 | rw9-20261128T000024Z | 26.34 | 57 | 240 | 239 | failed: secrets | none |
 | rw9-20261128T010101Z | 26.75 | 63 | 212 | 211 | all pass | none |
+| rw9-20261128T190235Z | 23.53 | 67 | 228 | 227 | all pass | none |
+| rw9-20261128T201246Z | 26.24 | 63 | 220 | 219 | all pass | none |
+| rw9-20261128T211924Z | 25.23 | 59 | 219 | 218 | all pass | none |
 
-**Pass rate: 2 of 3 full runs passed every verify step.**
+**Pass rate: 5 of 6 full runs passed every verify step.**
 
 ### Where the full runs differ
 
-| Step | 20261127 | 20261128 | 20261128 |
-|---|---|---|---|
-| build | pass | pass | pass |
-| compose | pass | pass | pass |
-| conformance | pass | pass | pass |
-| e2e | pass | pass | pass |
-| manifests | pass | pass | pass |
-| oracle | pass | pass | pass |
-| restore | pass | pass | pass |
-| secrets | pass | fail | pass |
-| site | pass | pass | pass |
-| test | pass | pass | pass |
-| web | pass | pass | pass |
+| Step | 20261127 | 20261128 | 20261128 | 20261128 | 20261128 | 20261128 |
+|---|---|---|---|---|---|---|
+| build | pass | pass | pass | pass | pass | pass |
+| compose | pass | pass | pass | pass | pass | pass |
+| conformance | pass | pass | pass | pass | pass | pass |
+| e2e | pass | pass | pass | pass | pass | pass |
+| manifests | pass | pass | pass | pass | pass | pass |
+| oracle | pass | pass | pass | pass | pass | pass |
+| restore | pass | pass | pass | pass | pass | pass |
+| secrets | pass | fail | pass | pass | pass | pass |
+| site | pass | pass | pass | pass | pass | pass |
+| test | pass | pass | pass | pass | pass | pass |
+| web | pass | pass | pass | pass | pass | pass |
 
 ### The oracle history of each run (runs of the oracle before the last red turned green)
 
 - rw9-20261127T225115Z: 9 oracle runs, 5 green
 - rw9-20261128T000024Z: 9 oracle runs, 8 green
 - rw9-20261128T010101Z: 16 oracle runs, 11 green
+- rw9-20261128T190235Z: 7 oracle runs, 6 green
+- rw9-20261128T201246Z: 12 oracle runs, 9 green
+- rw9-20261128T211924Z: 9 oracle runs, 6 green
 
