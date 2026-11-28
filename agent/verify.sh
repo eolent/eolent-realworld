@@ -30,7 +30,8 @@ step build dotnet build "$sln" --no-restore -c Release -warnaserror
 bash dev/up.sh >"$run/verify-up.log" 2>&1 || { results+=("\"up\": \"fail\""); overall=1; }
 step test dotnet test "$sln" --no-build -c Release
 host=$(ls -d src/*.Host/*.Host.csproj 2>/dev/null | head -n 1)
-[[ -n "$host" ]] && step manifests dotnet run --project "$host" -c Release --no-build -- --manifests=check
+# `dotnet run` without a launch profile is a Production run, and a host that issues its own tokens (eolent new --auth own) refuses to start in Production without a real signing key; the manifest check does not depend on the environment.
+[[ -n "$host" ]] && step manifests env ASPNETCORE_ENVIRONMENT=Development dotnet run --project "$host" -c Release --no-build -- --manifests=check
 step oracle "$root/agent/oracle.sh" --running
 [[ -f dev/conformance.sh ]] && EOLENT_CONFORMANCE="$base/conformance" step conformance bash dev/conformance.sh
 E2E_FILES="$(for f in "$root"/agent/stages/rw*.e2e; do s="$(basename "$f" .e2e)"; if [[ ! "$s" > "$stage" ]]; then cat "$f"; fi; done | sort -u | tr '\n' ' ')"

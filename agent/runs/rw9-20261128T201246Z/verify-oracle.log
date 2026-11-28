@@ -1,0 +1,20 @@
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/articles.hurl (17 request(s) in 194 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/auth.hurl (20 request(s) in 221 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/comments.hurl (13 request(s) in 143 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/errors_articles.hurl (20 request(s) in 124 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/errors_auth.hurl (23 request(s) in 359 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/errors_authorization.hurl (9 request(s) in 201 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/errors_comments.hurl (10 request(s) in 105 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/errors_profiles.hurl (6 request(s) in 91 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/favorites.hurl (9 request(s) in 135 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/feed.hurl (12 request(s) in 225 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/pagination.hurl (7 request(s) in 121 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/profiles.hurl (7 request(s) in 187 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T201246Z/inputs/specs/api/hurl/tags.hurl (4 request(s) in 102 ms)
+--------------------------------------------------------------------------------
+Executed files:    13
+Executed requests: 157 (70.5/s)
+Succeeded files:   13 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          2226 ms (0h:0m:2s:226ms)
+

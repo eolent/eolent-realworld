@@ -1,0 +1,73 @@
+{
+  "flagged": [
+    {
+      "tool": "Bash",
+      "url": "https://example.com/a\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/a\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/img.jpg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.io/images/smiley-cyrus.jpeg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.io/images/smiley-cyrus.jpeg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/realworld-apps/realworld,\\nwhich"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://collector:4317\\n#OTEL_SERVICE_NAME=realworld\\nEOF\\necho"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/api/v1/tenants"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/api/tags"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://app.example.com/api/user"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://<machine"
+    },
+    {
+      "tool": "Write",
+      "url": "https://github.com/realworld-apps/realworld"
+    },
+    {
+      "tool": "Write",
+      "url": "https://hurl.dev"
+    }
+  ],
+  "note": "Tool calls that name a URL outside the allowed hosts, or use a web tool. A non-empty list is read by the reviewer; it is not proof of a violation."
+}

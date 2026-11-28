@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "session_id": "e2cd98b3-c2d8-43da-b373-3be368bed9c6",
+  "is_error": false,
+  "subtype": "success",
+  "turns": 228,
+  "duration_ms": 4010013,
+  "wall_seconds": 4011,
+  "timed_out": false,
+  "cost_usd": 23.533739599999986,
+  "input_tokens": 444,
+  "output_tokens": 244935,
+  "cache_read_input_tokens": 70992238,
+  "cache_creation_input_tokens": 554352,
+  "tool_calls": {
+    "Bash": 208,
+    "Read": 3,
+    "mcp__eolent__search_docs": 6,
+    "mcp__eolent__read_doc": 4,
+    "mcp__eolent__add_migration": 1,
+    "mcp__eolent__list_operations": 1,
+    "mcp__eolent__sync_web_client": 1,
+    "Write": 3
+  },
+  "tool_calls_total": 227,
+  "mcp_servers": [
+    {
+      "name": "eolent",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "tools_offered": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write",
+    "mcp__eolent__add_entity",
+    "mcp__eolent__add_migration",
+    "mcp__eolent__add_module",
+    "mcp__eolent__add_web_project",
+    "mcp__eolent__get_manifest",
+    "mcp__eolent__get_module_guide",
+    "mcp__eolent__list_modules",
+    "mcp__eolent__list_operations",
+    "mcp__eolent__new_application",
+    "mcp__eolent__read_doc",
+    "mcp__eolent__search_docs",
+    "mcp__eolent__sync_web_client"
+  ]
+}

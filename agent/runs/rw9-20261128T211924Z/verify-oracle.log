@@ -1,0 +1,20 @@
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/articles.hurl (17 request(s) in 155 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/auth.hurl (20 request(s) in 217 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/comments.hurl (13 request(s) in 125 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/errors_articles.hurl (20 request(s) in 115 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/errors_auth.hurl (23 request(s) in 344 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/errors_authorization.hurl (9 request(s) in 192 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/errors_comments.hurl (10 request(s) in 99 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/errors_profiles.hurl (6 request(s) in 93 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/favorites.hurl (9 request(s) in 128 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/feed.hurl (12 request(s) in 218 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/pagination.hurl (7 request(s) in 110 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/profiles.hurl (7 request(s) in 177 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T211924Z/inputs/specs/api/hurl/tags.hurl (4 request(s) in 97 ms)
+--------------------------------------------------------------------------------
+Executed files:    13
+Executed requests: 157 (75.2/s)
+Succeeded files:   13 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          2089 ms (0h:0m:2s:89ms)
+
