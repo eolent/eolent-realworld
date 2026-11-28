@@ -1,0 +1,89 @@
+{
+  "flagged": [
+    {
+      "tool": "Bash",
+      "url": "https://[^"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://[^"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/realworld-apps/realworld"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.io/images/smiley-cyrus.jpeg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.io/images/smiley-cyrus.jpeg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/img.jpg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://example.com/img.jpg\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.example.test/api\\"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://api.realworld.show/api"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/realworld-apps/realworld,"
+    },
+    {
+      "tool": "Bash",
+      "url": "http://collector:4317\\n#OTEL_SERVICE_NAME=realworld\\nEOF\\ncat"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://<domain"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://github.com/realworld-apps/realworld"
+    },
+    {
+      "tool": "Write",
+      "url": "https://github.com/realworld-apps/realworld"
+    },
+    {
+      "tool": "Write",
+      "url": "https://hurl.dev"
+    },
+    {
+      "tool": "Bash",
+      "url": "https://idp.example.com"
+    }
+  ],
+  "note": "Tool calls that name a URL outside the allowed hosts, or use a web tool. A non-empty list is read by the reviewer; it is not proof of a violation."
+}
