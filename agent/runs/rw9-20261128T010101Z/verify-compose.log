@@ -1,0 +1,355 @@
+check: the stack refuses to start without each secret
+check: building and starting the stack
+ Image realworld-web:check Building 
+ Image realworld-host:check Building 
+ Image realworld-host:check Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.82kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [host internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.15kB done
+#2 DONE 0.0s
+
+#3 [caddy internal] load build definition from Dockerfile
+#3 transferring dockerfile: 921B done
+#3 DONE 0.0s
+
+#4 [host internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#4 DONE 0.3s
+
+#5 [host internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-alpine
+#5 DONE 0.3s
+
+#6 [host internal] load .dockerignore
+#6 transferring context: 232B done
+#6 DONE 0.0s
+
+#7 [host inputs 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
+#7 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d done
+#7 DONE 0.0s
+
+#8 [host stage-2 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930
+#8 resolve mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930 done
+#8 DONE 0.0s
+
+#9 [host internal] load build context
+#9 transferring context: 199.57kB 0.0s done
+#9 DONE 0.0s
+
+#10 [host inputs 2/4] WORKDIR /ctx
+#10 CACHED
+
+#11 [migrate inputs 3/4] COPY . .
+#11 DONE 0.0s
+
+#12 [migrate inputs 4/4] RUN mkdir /inputs && find . -type f ( -name '*.csproj' -o -name 'packages.lock.json' -o -name 'Directory.*.props' -o -name 'Directory.*.targets' -o -name 'global.json' -o -name 'nuget.config' -o -path './.nuget-feed/*' ) -exec cp --parents {} /inputs ;
+#12 DONE 0.1s
+
+#6 [caddy internal] load .dockerignore
+#6 transferring context: 232B done
+#6 DONE 0.0s
+
+#13 [caddy internal] load metadata for docker.io/library/node:24-alpine
+#13 DONE 0.5s
+
+#14 [caddy internal] load metadata for docker.io/library/caddy:2-alpine
+#14 DONE 0.6s
+
+#15 [caddy stage-2 1/4] FROM docker.io/library/caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+#15 resolve docker.io/library/caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 done
+#15 DONE 0.0s
+
+#16 [caddy admin 1/7] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#16 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 done
+#16 DONE 0.0s
+
+#17 [caddy internal] load build context
+#17 transferring context: 190.94kB 0.0s done
+#17 DONE 0.0s
+
+#18 [migrate build 3/6] COPY --from=inputs /inputs ./
+#18 CACHED
+
+#19 [migrate build 2/6] WORKDIR /src
+#19 CACHED
+
+#20 [host build 4/6] RUN dotnet restore src/RealWorld.Host -p:RestoreLockedMode=true
+#20 CACHED
+
+#21 [caddy site 4/7] COPY site/kit ./kit
+#21 CACHED
+
+#22 [caddy site 2/7] WORKDIR /site
+#22 CACHED
+
+#23 [caddy site 3/7] COPY site/package.json site/package-lock.json ./
+#23 CACHED
+
+#24 [caddy site 5/7] RUN npm ci --no-audit --no-fund
+#24 CACHED
+
+#25 [caddy site 6/7] COPY site/ ./
+#25 DONE 0.0s
+
+#26 [host build 5/6] COPY . .
+#26 DONE 0.0s
+
+#27 [host build 6/6] RUN dotnet publish src/RealWorld.Host -c Release -o /out --no-restore
+#27 2.477   RealWorld.Conduit.Contracts -> /src/src/RealWorld.Conduit/RealWorld.Conduit.Contracts/bin/Release/net10.0/RealWorld.Conduit.Contracts.dll
+#27 2.481   RealWorld.Conduit.Domain -> /src/src/RealWorld.Conduit/RealWorld.Conduit.Domain/bin/Release/net10.0/RealWorld.Conduit.Domain.dll
+#27 3.107   RealWorld.Conduit.Application -> /src/src/RealWorld.Conduit/RealWorld.Conduit.Application/bin/Release/net10.0/RealWorld.Conduit.Application.dll
+#27 ...
+
+#28 [caddy site 7/7] RUN npm run build
+#28 0.206 
+#28 0.206 > realworld-site@0.0.0 build
+#28 0.206 > tsc --noEmit && vite build
+#28 0.206 
+#28 2.970 vite v8.3.8 building client environment for production...
+#28 2.986 transforming...
+#28 3.110 ✓ 180 modules transformed.
+#28 3.150 rendering chunks...
+#28 3.203 computing gzip size...
+#28 3.209 dist/index.html                                                       0.54 kB │ gzip:   0.33 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-300-normal-BxZQS__F.woff2    4.92 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-700-normal-CMNOJ5Qm.woff2    4.97 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-600-normal-qEDpwGRt.woff2    5.01 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-400-normal-BZJRkJ55.woff2    5.02 kB
+#28 3.209 dist/assets/lora-vietnamese-700-normal-BHDzxyiD.woff2                 5.28 kB
+#28 3.209 dist/assets/lora-vietnamese-400-normal-BxA6xcFr.woff2                 5.29 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-700-normal-f-Bm14rw.woff2      5.72 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-300-normal-DkeUQI3F.woff2      5.81 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-600-normal-B_7vbVAt.woff2      5.82 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-400-normal-DmpbtSrx.woff2      5.83 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-600-normal-Bk3oygDb.woff2       5.94 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-700-normal-sY5KVvyA.woff2       5.94 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-300-normal-CfC8DKjg.woff2       5.99 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-400-normal-DurV-KM9.woff2       6.00 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-700-normal-C6lq_OUW.woff     6.24 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-600-normal-BLUySEgx.woff     6.26 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-300-normal-CJ-uW1QK.woff     6.28 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-ext-400-normal-DtD_g0fW.woff     6.31 kB
+#28 3.209 dist/assets/source-sans-pro-greek-700-normal-Bq-mRDqF.woff2           6.90 kB
+#28 3.209 dist/assets/source-sans-pro-greek-600-normal-DufzpiO_.woff2           6.91 kB
+#28 3.209 dist/assets/source-sans-pro-greek-300-normal-D5suD4hF.woff2           6.96 kB
+#28 3.209 dist/assets/source-sans-pro-greek-400-normal-CZJmCPdY.woff2           7.03 kB
+#28 3.209 dist/assets/lora-vietnamese-700-normal-DyKKCAD2.woff                  7.28 kB
+#28 3.209 dist/assets/lora-vietnamese-400-normal-DlgyXXxo.woff                  7.42 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-700-normal-CwqTh6JM.woff       7.56 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-600-normal-DJqX7dzL.woff       7.57 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-300-normal-6pR9ufrD.woff       7.62 kB
+#28 3.209 dist/assets/source-sans-pro-vietnamese-400-normal-C_X2WPHN.woff       7.63 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-700-normal-CkdS6a5a.woff2        7.86 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-300-normal-eWxdLGMH.woff2        7.91 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-600-normal-Bk3wWfL4.woff        7.92 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-400-normal-BfIWL1p1.woff        7.94 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-700-normal-BXPp6Eqx.woff        7.96 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-600-normal-7IW-0rI7.woff2        7.96 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-400-normal-Bo6gnWEs.woff2        7.97 kB
+#28 3.209 dist/assets/source-sans-pro-greek-ext-300-normal-CJi1xE33.woff        7.98 kB
+#28 3.209 dist/assets/source-sans-pro-greek-700-normal-BCz9b4qF.woff            8.53 kB
+#28 3.209 dist/assets/source-sans-pro-greek-600-normal-CNXbxSoy.woff            8.56 kB
+#28 3.209 dist/assets/source-sans-pro-greek-400-normal-C-qB9CTB.woff            8.60 kB
+#28 3.209 dist/assets/source-sans-pro-greek-300-normal-BDAiKzVZ.woff            8.62 kB
+#28 3.209 dist/assets/lora-symbols-700-normal-zYsi5zvy.woff2                    9.39 kB
+#28 3.209 dist/assets/lora-symbols-400-normal-DmcY0X7a.woff2                    9.48 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-700-normal-DCJL43JV.woff         9.80 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-300-normal-DAgisp39.woff         9.88 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-600-normal-C6gpv_4y.woff         9.88 kB
+#28 3.209 dist/assets/source-sans-pro-cyrillic-400-normal-h6inArLS.woff         9.96 kB
+#28 3.209 dist/assets/lora-symbols-700-normal-DaE8wqnc.woff                    11.27 kB
+#28 3.209 dist/assets/lora-symbols-400-normal-BK2bqsD8.woff                    11.30 kB
+#28 3.209 dist/assets/lora-cyrillic-700-normal-CicHrsUU.woff2                  11.38 kB
+#28 3.209 dist/assets/lora-cyrillic-400-normal-CbVom6TB.woff2                  11.48 kB
+#28 3.209 dist/assets/lora-latin-ext-700-normal-DbHby4fw.woff2                 11.96 kB
+#28 3.209 dist/assets/lora-latin-ext-400-normal-CyviI4c-.woff2                 12.01 kB
+#28 3.209 dist/assets/lora-cyrillic-ext-400-normal-DwaaZvol.woff2              12.52 kB
+#28 3.209 dist/assets/lora-cyrillic-ext-700-normal-CH2Ef3pd.woff2              12.60 kB
+#28 3.209 dist/assets/lora-cyrillic-700-normal-CoUvLzhc.woff                   13.97 kB
+#28 3.209 dist/assets/lora-cyrillic-400-normal-BedExNGj.woff                   14.06 kB
+#28 3.209 dist/assets/source-sans-pro-latin-700-normal-DL7J4422.woff2          14.71 kB
+#28 3.209 dist/assets/source-sans-pro-latin-300-normal-YcLNfB1o.woff2          14.78 kB
+#28 3.209 dist/assets/source-sans-pro-latin-600-normal-BM2CBz6W.woff2          14.82 kB
+#28 3.209 dist/assets/source-sans-pro-latin-400-normal-tpsLXCSJ.woff2          14.89 kB
+#28 3.209 dist/assets/lora-latin-ext-700-normal-XBj10pPw.woff                  15.64 kB
+#28 3.209 dist/assets/lora-latin-ext-400-normal-B9GmMl5M.woff                  15.69 kB
+#28 3.209 dist/assets/lora-cyrillic-ext-400-normal-PiPRSBNu.woff               15.96 kB
+#28 3.209 dist/assets/lora-cyrillic-ext-700-normal-B20D6wuF.woff               15.99 kB
+#28 3.209 dist/assets/lora-math-400-normal-D2gccGFf.woff2                      16.29 kB
+#28 3.209 dist/assets/lora-math-700-normal-BdgFUNlJ.woff2                      16.36 kB
+#28 3.209 dist/assets/source-sans-pro-latin-300-normal-D4ancB8J.woff           18.34 kB
+#28 3.209 dist/assets/source-sans-pro-latin-600-normal-CjV2-MXP.woff           18.37 kB
+#28 3.209 dist/assets/source-sans-pro-latin-700-normal-BNdTgDH_.woff           18.38 kB
+#28 3.209 dist/assets/source-sans-pro-latin-400-normal-R7DZS9ko.woff           18.42 kB
+#28 3.209 dist/assets/lora-math-400-normal-BToItYw_.woff                       19.79 kB
+#28 3.209 dist/assets/lora-math-700-normal-JjB0YUk-.woff                       19.94 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-300-normal-B-x3kLwk.woff2      20.38 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-700-normal-Cf8nNWsm.woff2      20.39 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-600-normal-XGkkjFz7.woff2      20.42 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-400-normal-b0izRs8p.woff2      20.61 kB
+#28 3.209 dist/assets/lora-latin-700-normal-BHK4Pzk4.woff2                     21.04 kB
+#28 3.209 dist/assets/lora-latin-400-normal-DnxXpLNu.woff2                     21.14 kB
+#28 3.209 dist/assets/lora-latin-700-normal-Yfa97ytg.woff                      25.94 kB
+#28 3.209 dist/assets/lora-latin-400-normal-DBJS-Hc6.woff                      25.96 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-600-normal-BgwKN7TX.woff       26.08 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-700-normal-yj0w5CKO.woff       26.08 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-300-normal-DezoKXCv.woff       26.10 kB
+#28 3.209 dist/assets/source-sans-pro-latin-ext-400-normal-B4yavu5O.woff       26.16 kB
+#28 3.209 dist/assets/ionicons-D_UeT5V0.woff                                   67.90 kB
+#28 3.209 dist/assets/ionicons-CbWxxKXJ.eot                                   120.72 kB
+#28 3.209 dist/assets/ionicons-DFNGXij8.ttf                                   188.50 kB
+#28 3.209 dist/assets/ionicons-_k1V6qJw.svg                                   333.83 kB │ gzip: 103.40 kB
+#28 3.209 dist/assets/index-ClRul5Wv.css                                       86.35 kB │ gzip:  15.34 kB
+#28 3.209 dist/assets/index-QaRog31p.js                                       363.58 kB │ gzip: 113.27 kB
+#28 3.209 
+#28 3.214 ✓ built in 242ms
+#28 DONE 3.3s
+
+#29 [caddy stage-2 3/4] COPY --from=site /site/dist /srv/site
+#29 CACHED
+
+#30 [caddy admin 2/7] WORKDIR /web
+#30 CACHED
+
+#31 [caddy admin 6/7] COPY web/ ./
+#31 CACHED
+
+#32 [caddy admin 4/7] COPY web/kit ./kit
+#32 CACHED
+
+#33 [caddy admin 5/7] RUN npm ci --no-audit --no-fund
+#33 CACHED
+
+#34 [caddy admin 3/7] COPY web/package.json web/package-lock.json ./
+#34 CACHED
+
+#35 [caddy admin 7/7] RUN npm run build
+#35 CACHED
+
+#36 [caddy stage-2 2/4] COPY deploy/caddy/Caddyfile /etc/caddy/Caddyfile
+#36 CACHED
+
+#37 [caddy stage-2 4/4] COPY --from=admin /web/dist /srv/admin
+#37 CACHED
+
+#38 [caddy] exporting to image
+#38 exporting layers done
+#38 exporting manifest sha256:4109877f017f782f610d901e33e14df4a19227ef0c964dbfa19345627d003ae2 done
+#38 exporting config sha256:6290e1cc3fd9e9b9a3c11167a9dac82523f53bf9fba15a14666a2140006a5f13 done
+#38 exporting attestation manifest sha256:6edc485487413e302b3520239fc1b0da5b139b6669063f2dd9d06749183a6921 0.0s done
+#38 exporting manifest list sha256:aeceb84597c12789417a8c0e2f57a40f9d9e2c1995e9b5a2e339c954a9438010 0.0s done
+#38 naming to docker.io/library/realworld-web:check done
+#38 unpacking to docker.io/library/realworld-web:check 0.0s done
+#38 DONE 0.1s
+
+#39 [caddy] resolving provenance for metadata file
+#39 DONE 0.0s
+
+#27 [host build 6/6] RUN dotnet publish src/RealWorld.Host -c Release -o /out --no-restore
+#27 3.660   RealWorld.Conduit.Infrastructure -> /src/src/RealWorld.Conduit/RealWorld.Conduit.Infrastructure/bin/Release/net10.0/RealWorld.Conduit.Infrastructure.dll
+#27 4.246   RealWorld.Conduit.Api -> /src/src/RealWorld.Conduit/RealWorld.Conduit.Api/bin/Release/net10.0/RealWorld.Conduit.Api.dll
+#27 4.501   RealWorld.Conduit -> /src/src/RealWorld.Conduit/RealWorld.Conduit/bin/Release/net10.0/RealWorld.Conduit.dll
+#27 5.159   RealWorld.Host -> /src/src/RealWorld.Host/bin/Release/net10.0/RealWorld.Host.dll
+#27 5.252   RealWorld.Host -> /out/
+#27 DONE 5.3s
+
+#40 [migrate stage-2 3/4] RUN apk add --no-cache krb5-libs
+#40 CACHED
+
+#41 [migrate stage-2 2/4] WORKDIR /app
+#41 CACHED
+
+#42 [migrate stage-2 4/4] COPY --from=build /out .
+#42 CACHED
+
+#41 [host stage-2 2/4] WORKDIR /app
+#41 CACHED
+
+#40 [host stage-2 3/4] RUN apk add --no-cache krb5-libs
+#40 CACHED
+
+#43 [migrate] exporting to image
+#43 exporting layers done
+#43 exporting manifest sha256:17dbc3cb0cca1acded462f0b06f6e94e4adf3ab87cfb7f2da8a500fb9872a512 done
+#43 exporting config sha256:06a5f54d79636f12a0ef96b61361635c85ca35c7403f3b0cfd03dba44321df0f done
+#43 exporting attestation manifest sha256:2e908eb1f34670c1caf301d183da33f382b2adb03abb563f5f82728a6fb0ed58 0.0s done
+#43 exporting manifest list sha256:400b1a08c61d5b743c3a1a0e920e69202c89f8519ada3741827101465bee0951 done
+#43 naming to docker.io/library/realworld-host:check done
+#43 unpacking to docker.io/library/realworld-host:check done
+#43 DONE 0.0s
+
+#44 [host] exporting to image
+#44 exporting layers done
+#44 exporting manifest sha256:1b91dfb9b530fdfdcaa84e7df25144a5ccd15905e7a6a4dfb9e408aed9614d70 done
+#44 exporting config sha256:2f1563bf7fcba71d233af104a7953d6f8004ff58effff6453671d9348ac146a5 done
+#44 exporting attestation manifest sha256:4bd2b01aa061dff2ab6ac815ff9b193a9712d10c0694a94aeb6a0545a563e4cf 0.0s done
+#44 exporting manifest list sha256:f51105e739c92bd20baaa8315531f9f17798ee567c8d95e07b7b25703dfe608f done
+#44 naming to docker.io/library/realworld-host:check done
+#44 unpacking to docker.io/library/realworld-host:check done
+#44 DONE 0.1s
+
+#45 [migrate] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#46 [host] resolving provenance for metadata file
+#46 DONE 0.0s
+ Image realworld-host:check Built 
+ Image realworld-web:check Built 
+ Image realworld-host:check Built 
+ Network realworld-check_default Creating 
+ Network realworld-check_default Created 
+ Volume realworld-check_caddy-data Creating 
+ Volume realworld-check_caddy-data Created 
+ Volume realworld-check_caddy-config Creating 
+ Volume realworld-check_caddy-config Created 
+ Volume realworld-check_postgres-data Creating 
+ Volume realworld-check_postgres-data Created 
+ Container realworld-check-postgres-1 Creating 
+ Container realworld-check-postgres-1 Created 
+ Container realworld-check-migrate-1 Creating 
+ Container realworld-check-migrate-1 Created 
+ Container realworld-check-host-1 Creating 
+ Container realworld-check-host-1 Created 
+ Container realworld-check-caddy-1 Creating 
+ Container realworld-check-caddy-1 Created 
+ Container realworld-check-postgres-1 Starting 
+ Container realworld-check-postgres-1 Started 
+ Container realworld-check-postgres-1 Waiting 
+ Container realworld-check-postgres-1 Healthy 
+ Container realworld-check-migrate-1 Starting 
+ Container realworld-check-migrate-1 Started 
+ Container realworld-check-postgres-1 Waiting 
+ Container realworld-check-migrate-1 Waiting 
+ Container realworld-check-postgres-1 Healthy 
+ Container realworld-check-migrate-1 Exited 
+ Container realworld-check-host-1 Starting 
+ Container realworld-check-host-1 Started 
+ Container realworld-check-caddy-1 Starting 
+ Container realworld-check-caddy-1 Started 
+check: the stack answers on http://localhost:18080 (admin on port 18081)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/articles.hurl (17 request(s) in 482 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/auth.hurl (20 request(s) in 258 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/comments.hurl (13 request(s) in 204 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/errors_articles.hurl (20 request(s) in 144 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/errors_auth.hurl (23 request(s) in 368 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/errors_authorization.hurl (9 request(s) in 201 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/errors_comments.hurl (10 request(s) in 108 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/errors_profiles.hurl (6 request(s) in 100 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/favorites.hurl (9 request(s) in 168 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/feed.hurl (12 request(s) in 305 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/pagination.hurl (7 request(s) in 129 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/profiles.hurl (7 request(s) in 197 ms)
+Success /var/folders/nz/690_hssn033cyz5_lwwph1940000gn/T//eolent-realworld-rw9-20261128T010101Z/inputs/specs/api/hurl/tags.hurl (4 request(s) in 102 ms)
+--------------------------------------------------------------------------------
+Executed files:    13
+Executed requests: 157 (56.0/s)
+Succeeded files:   13 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          2805 ms (0h:0m:2s:805ms)
+
+check: PASS
+check: stopping the stack and removing its volumes

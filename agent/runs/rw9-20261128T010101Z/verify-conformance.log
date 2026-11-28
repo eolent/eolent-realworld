@@ -1,0 +1,75 @@
+▶ API conventions
+  ✔ a list returns the envelope with items (4.995792ms)
+  ✔ following nextCursor returns every item once (43.978167ms)
+  ✔ a limit outside 1 to 200 is a validation error for the parameter (1.897167ms)
+  ✔ totalCount is present only when includeTotal is true (8.322084ms)
+  ✔ a declared sort property is accepted and an undeclared one is rejected (2.371334ms)
+  ▶ concurrency
+    ✔ a read returns the version as a property and as a strong ETag (1.396959ms)
+    ✔ a change without If-Match returns 428 and a stale one returns 412 (3.413167ms)
+    ✔ a change with the current version succeeds and returns a new version (4.206458ms)
+  ✔ concurrency (9.232458ms)
+  ▶ idempotency
+    ✔ the same key and body return the original result, another body returns 422 (41.679417ms)
+  ✔ idempotency (41.787875ms)
+✔ API conventions (183.643625ms)
+▶ audit
+  ✔ a create produces an entry with the actor, tenant, resource and trace id (66.615542ms)
+  ✔ an update records exactly the changed property with its old and new value (235.7375ms)
+  ✔ a refused request produces a denied entry, and the response is the same 403 (214.999708ms)
+  ✔ a host principal acting within a tenant produces a tenantSwitch entry for that tenant (216.210625ms)
+  ✔ a refused tenant switch produces a denied tenantSwitch entry in the named tenant's log (211.439958ms)
+  ✔ another tenant cannot see the entry, and its identifier looks like a nonexistent one (248.604541ms)
+  ✔ the log has no operation that creates, changes or deletes an entry (8.301417ms)
+✔ audit (1202.84025ms)
+▶ fixed tenant
+  ✔ a host principal with the switching permission needs no tenant signal (39.688042ms)
+  ✔ a host principal without the switching permission is refused (9.725541ms)
+  ✔ a tenant principal's header naming another tenant is still a mismatch (4.222875ms)
+✔ fixed tenant (54.269833ms)
+▶ localization
+  ✔ an error is localized by Accept-Language and the code does not change (38.081583ms)
+  ✔ an unsupported language falls back and still names the language used (2.203083ms)
+  ✔ the resources operation serves the culture, with a region falling back to its language (8.410916ms)
+  ✔ the resources operation needs no authentication and rejects a malformed culture (3.678417ms)
+✔ localization (53.034834ms)
+▶ permissions
+  ✔ a caller without the permission of a change is refused with 403 Forbidden (47.773292ms)
+  ✔ a caller without the permission of a read is refused with 403 Forbidden (12.48925ms)
+  ✔ the 403 does not name the missing permission (8.929542ms)
+  ✔ a caller with the permission succeeds (10.226959ms)
+  ✔ an unauthenticated request is 401 before any permission check (1.687166ms)
+  ✔ the access endpoint lists the caller's own permissions, sorted, and is not cacheable (3.111584ms)
+  ✔ the access endpoint of a caller without the permission does not list it (1.482333ms)
+✔ permissions (86.493791ms)
+▶ problem details
+  ✔ an unknown path returns 404 problem details (34.9915ms)
+  ✔ a disallowed method returns 405 with an Allow header (3.196417ms)
+  ✔ an unauthenticated request returns 401 with WWW-Authenticate: Bearer (3.107292ms)
+  ✔ a malformed body returns a validation error with a Malformed item (5.228667ms)
+  ✔ a body with missing required fields returns validation items (3.689875ms)
+  ✔ an unsupported filter property returns an UnknownValue item for the parameter (2.559459ms)
+  ✔ an error response carries the trace id of the request's traceparent (3.062375ms)
+✔ problem details (56.614209ms)
+▶ tenancy isolation
+  ✔ a tenant can read its own entity (8.664667ms)
+  ✔ another tenant's entity looks exactly like a nonexistent one (16.0805ms)
+  ✔ another tenant cannot list the entity (6.40775ms)
+  ✔ the owner tenant sees the entity in its list (3.934292ms)
+  ✔ a tenant header that differs from the token is a tenant mismatch (2.491959ms)
+  ✔ a tenant header naming a nonexistent tenant is also a tenant mismatch (2.1285ms)
+  ✔ a tenant header equal to the token's tenant is accepted (3.702584ms)
+  ✔ a tenant header that is not a UUID is a validation error (1.914625ms)
+  ﹣ a host principal without a tenant context gets TenantRequired (0.106208ms) # the deployment has a fixed tenant
+  ✔ a host principal without the switching permission cannot send a tenant header (1.248791ms)
+  ✔ a host principal naming a nonexistent tenant also gets Forbidden (1.432583ms)
+  ﹣ a host principal with the switching permission needs a tenant, and acts within the one it names (0.066375ms) # the deployment has a fixed tenant
+✔ tenancy isolation (90.673959ms)
+ℹ tests 49
+ℹ suites 9
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 1258.99125

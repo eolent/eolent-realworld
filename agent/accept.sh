@@ -7,7 +7,8 @@ id="${1:?usage: agent/accept.sh <run-id>}"
 run="$root/agent/runs/$id"; base="$(cat "$run/.base")"; work="$base/work"; stage="${id%%-*}"
 [[ -f "$run/verify.json" ]] || { echo "Run agent/verify.sh $id first."; exit 1; }
 cd "$root"
-git checkout -q -B "stage/$stage" 
+git checkout -q -B "stage/$stage"
+git config core.ignorecase false   # the agent may rename files by case only; the file system here does not see the difference, git must
 rsync -a --delete --exclude /agent --exclude /build --exclude /.cache --exclude /.git --exclude /.github --exclude /.gitignore --exclude /PROVENANCE.md --exclude bin --exclude obj --exclude node_modules "$work/" "$root/"
 # the application's own ignore rules join ours
 if [[ -f "$work/.gitignore" ]]; then
