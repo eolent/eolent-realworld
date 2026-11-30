@@ -1,24 +1,13 @@
+# local state of the scripts: fetched and packed inputs, build output
 .cache/
 bin/
 obj/
 node_modules/
-*.user
 .vs/
 .idea/
 # raw (unredacted) transcripts never leave the machine; the redacted ones are committed under agent/runs/
 agent/raw/
 artifacts/
-
-# Deployment: secrets and backups stay on the machine.
-deploy/.env
-deploy/backups/
-# dev/up.sh state (pid, logs)
-.dev/
-# The public site: a build by hand (dev/site-up.sh serves .dev/site-dist)
-site/dist/
-deploy/nuget-feed/*.nupkg
-deploy/.check/
-deploy/.env.check
 
 # the pointer to a temporary folder is local to the machine that ran the agent
 agent/runs/*/.base

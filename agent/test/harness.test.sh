@@ -18,7 +18,7 @@ source "$tmp/h/agent/lib/app-dir.sh"; source "$tmp/h/agent/lib/base.sh"
 echo "resolve_app_dir"
 mkdir -p "$tmp/other"
 [[ "$(APP_DIR="$tmp/other" resolve_app_dir "$tmp/h")" == "$(cd "$tmp/other" && pwd)" ]] || fail "APP_DIR is not used"
-[[ "$(unset APP_DIR; resolve_app_dir "$tmp/h")" == "$tmp/h" ]] || fail "without APP_DIR and a sibling the harness itself is the application"
+(unset APP_DIR; resolve_app_dir "$tmp/h" 2>/dev/null) && fail "without APP_DIR and a sibling the application is found"
 mkdir -p "$tmp/eolent-realworld-example-app"
 [[ "$(unset APP_DIR; resolve_app_dir "$tmp/h")" == "$(cd "$tmp/eolent-realworld-example-app" && pwd)" ]] || fail "the sibling is not found"
 (APP_DIR="$tmp/missing" resolve_app_dir "$tmp/h" 2>/dev/null) && fail "a missing APP_DIR is accepted"
@@ -47,7 +47,7 @@ tar -tzf "$run/work.tar.gz" | grep -qE '/(bin|obj|node_modules)(/|$)' && fail "b
 tar -tzf "$run/work.tar.gz" | grep -q 'work/src/A.cs' || fail "the application is not in the archive"
 
 rm -rf "$app/obj" "$app/web"
-echo "accept.sh into a repository of its own"
+echo "accept.sh"
 APP_DIR="$app" bash "$tmp/h/agent/accept.sh" rw9-TEST >/dev/null
 cd "$app"
 [[ "$(git branch --show-current)" == stage/rw9 ]] || fail "not on stage/rw9"

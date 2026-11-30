@@ -3,7 +3,7 @@
 # Usage: agent/run.sh <stage> [--model <id>] [--budget <usd>] [--timeout <seconds>]
 #   stage    rw1 ... rw9 (agent/stages/<stage>.md and agent/stages/<stage>.files, the Hurl files that decide)
 # The client is Claude Code in print mode (CLAUDE_BIN or `claude`); settings of the user, skills and memory are off; the tools are the shell, the file tools and the eolent MCP server.
-# The folder the agent works in is ${RW_WORK_BASE:-$TMPDIR}/eolent-realworld-<id>/work; for stage rw2 to rw8 it starts as a copy of the application repository (APP_DIR, else the sibling ../eolent-realworld-example-app, else this repository while the application is still in it).
+# The folder the agent works in is ${RW_WORK_BASE:-$TMPDIR}/eolent-realworld-<id>/work; for stage rw2 to rw8 it starts as a copy of the application repository (APP_DIR, else the sibling ../eolent-realworld-example-app).
 # After the run the work folder is archived (without build output and dependencies) as agent/runs/<id>/work.tar.gz, with the agent's FINDINGS.md and NOTES.md.
 # After the run: agent/verify.sh <id> checks the result independently; agent/accept.sh <id> copies it into the application repository.
 set -euo pipefail

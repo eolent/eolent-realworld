@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The replay and findings report: python3 agent/lib/report.py  (writes agent/REPORT.md)
 
-- the accepted stage runs (rw1 to rw8, the ones PROVENANCE.md lists): cost, time, turns, tool calls, the sum
+- the accepted stage runs (rw1 to rw8, the ones agent/accepted-runs.md lists and those with an ACCEPTED file): cost, time, turns, tool calls, the sum
 - every full run (rw9-*): the verify steps, the oracle result, cost, time, interventions
 - the pass rate of the full runs, and where they differ
 """
@@ -21,8 +21,15 @@ def lines(path):
     except Exception:
         return []
 
-prov = open(os.path.join(root, "PROVENANCE.md")).read() if os.path.exists(os.path.join(root, "PROVENANCE.md")) else ""
+accepted_file = os.path.join(root, "agent", "accepted-runs.md")
+prov = open(accepted_file).read() if os.path.exists(accepted_file) else ""
 accepted = re.findall(r"- (rw\d): agent/runs/(\S+)", prov)
+# runs that agent/accept.sh committed into the application repository leave an ACCEPTED file; they count even when the list above does not name them
+listed = {rid for _, rid in accepted}
+for f in sorted(glob.glob(os.path.join(runs, "rw*", "ACCEPTED"))):
+    rid = os.path.basename(os.path.dirname(f))
+    if rid not in listed:
+        accepted.append((rid.split("-")[0], rid))
 out = ["# Report of the agent runs", "", "Written by `agent/lib/report.py` from the files under `agent/runs/`.", "", "## Run 1 to 8: the application built stage by stage", "",
        "| Stage | Run | Model | Cost USD | Minutes | Turns | Tool calls |", "|---|---|---|---|---|---|---|"]
 tot = dict(cost=0.0, sec=0, turns=0, calls=0)
