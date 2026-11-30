@@ -70,4 +70,7 @@ APP_DIR="$app" bash "$tmp/h/agent/accept.sh" rw9-TEST >/dev/null
 [[ "$(git rev-parse HEAD)" == "$head" ]] || fail "a second accept made another commit"
 grep -c 'agent/runs/rw9-TEST ' PROVENANCE.md | grep -qx 1 || fail "the provenance line was written twice"
 
+echo "redaction"
+python3 "$repo/agent/test/redact.test.py" >/dev/null || fail "the redaction test failed (run agent/test/redact.test.py)"
+
 echo "ok"
