@@ -1,7 +1,8 @@
 name: agent-build
 
 # Repeats the full run of the agent (stage rw9) from an empty folder and reports the pass rate. It costs money and the agent is not deterministic, so it is never a merge gate: run it by hand.
-# Needs the secrets ANTHROPIC_API_KEY (the client) and EOLENT_DOTNET_READ_TOKEN (read access to the private eolent-dotnet, until the packages are on nuget.org).
+# Needs the secret ANTHROPIC_API_KEY (the client). The Eolent packages are built from the pinned commits of the public repositories (build/*-ref.txt);
+# a repository that cannot be cloned anonymously can be given as the secrets EOLENT_DOTNET_SOURCE, EOLENT_REACT_SOURCE and HUB_SOURCE (full clone URLs), which win over the defaults.
 on:
   workflow_dispatch:
     inputs:
@@ -34,7 +35,9 @@ jobs:
       - name: Replay
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EOLENT_DOTNET_SOURCE: https://x-access-token:${{ secrets.EOLENT_DOTNET_READ_TOKEN }}@github.com/eolent/eolent-dotnet.git
+          EOLENT_DOTNET_SOURCE: ${{ secrets.EOLENT_DOTNET_SOURCE }}
+          EOLENT_REACT_SOURCE: ${{ secrets.EOLENT_REACT_SOURCE }}
+          HUB_SOURCE: ${{ secrets.HUB_SOURCE }}
         run: agent/replay.sh "${{ inputs.runs }}"
       - uses: actions/upload-artifact@v4
         if: always()

@@ -26,3 +26,7 @@ agent/test/harness.test.sh  # the scripts' own tests (fixtures, no agent, no Doc
 ```
 
 More in [agent/README.md](agent/README.md).
+
+## Licence and what is not here
+
+[Apache-2.0](LICENSE), like Eolent. The RealWorld files the agent works from (the API specification, the Hurl and Playwright files, the stylesheet and the default avatar) are not in this repository: `build/fetch-realworld.sh` fetches them at the pinned commit of [realworld-apps/realworld](https://github.com/realworld-apps/realworld) (MIT), and the transcripts quote parts of them. The committed transcripts are redacted (secrets, the home folder, the account name of the machine that ran the agent); `agent/lib/redact_runs.py` and `agent/lib/scan_history.py` check that again before a publication.

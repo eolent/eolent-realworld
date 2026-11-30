@@ -6,10 +6,10 @@
   harness.py finish --run DIR --raw DIR
       redacts the stream into <run>/transcript.jsonl, writes metrics.json and the network audit.
 
-Secrets are removed from everything that is committed (JWTs, Authorization values, password/secret/key assignments, well-known token shapes, the home folder).
+Secrets and what identifies the machine are removed from everything that is committed (JWTs, Authorization values, password/secret/key assignments, well-known token shapes, the home folder, the operating-system user name wherever it appears, for example in `ls -l` output and in paths of the form -Users-<name>-).
 The raw stream stays in <raw> (git-ignored) on the machine that ran the agent.
 """
-import json, os, re, subprocess, sys, time, argparse, threading
+import getpass, json, os, re, subprocess, sys, time, argparse, threading
 
 REDACTIONS = [
     (re.compile(r"eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*"), "[jwt]"),
@@ -19,8 +19,24 @@ REDACTIONS = [
 ]
 HOME = os.path.expanduser("~")
 
-def redact(text: str) -> str:
+def account_names():
+    """The names that must not reach a committed file: the operating-system user, the name of the home folder, and any in REDACT_NAMES (comma separated; for a machine or an account that is not the current one). Shorter than four characters is too common a word to replace."""
+    names = {os.path.basename(HOME.rstrip("/")), *filter(None, os.environ.get("REDACT_NAMES", "").split(","))}
+    try:
+        names.add(getpass.getuser())
+    except Exception:
+        pass
+    return sorted((n for n in names if len(n) >= 4), key=len, reverse=True)
+
+def redact_account(text: str) -> str:
+    """Only what identifies the machine: the home folder and the account names."""
     text = text.replace(HOME, "~")
+    for name in account_names():
+        text = re.sub(re.escape(name), "user", text, flags=re.IGNORECASE)
+    return text
+
+def redact(text: str) -> str:
+    text = redact_account(text)
     for rx, repl in REDACTIONS:
         text = rx.sub(repl, text)
     return text

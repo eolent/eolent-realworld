@@ -14,7 +14,9 @@ This repository holds the harness that had an agent build RealWorld ("Conduit") 
 | `lib/harness.py` | Drives the client with a wall-clock limit, redacts the event stream, writes the metrics and the network audit. |
 | `runs/<id>/` | `prompt.md`, `PROVENANCE.md`, `transcript.jsonl` (redacted), `metrics.json`, `oracle.jsonl` (red to green), `network-audit.json`, `final-message.md`, `interventions.md`, `verify.json`; for the six full runs (rw9) also `FINDINGS.md` and `NOTES.md`, the agent's own report of where Eolent fell short and of its decisions, copied from the run's folder. |
 
-The raw event stream stays in `agent/raw/` on the machine that ran the agent (ignored by git).
+The raw event stream stays in `agent/raw/` on the machine that ran the agent (ignored by git). `lib/harness.py` redacts what is committed: secrets, the home folder and the operating-system account name (also in `ls -l` output and in paths such as `-Users-<name>-`); `lib/redact_runs.py [--check]` applies the account part again to every file under `runs/`, and `lib/scan_history.py` looks for the account's names and any `LEAK_STRINGS` (comma separated) in the working tree, in all of the history and inside the work archives, and reports where, never what. `test/redact.test.py` tests the redaction on a made-up account.
+
+The packages are built from the pinned commits of the public Eolent repositories (`build/pack-eolent.sh`, `build/pack-kit.sh`). For a repository that cannot be cloned anonymously, `EOLENT_DOTNET_SOURCE`, `EOLENT_REACT_SOURCE` and `HUB_SOURCE` name another clone URL or a local folder.
 
 ## Rules of the run
 

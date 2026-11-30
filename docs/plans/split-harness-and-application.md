@@ -1,6 +1,6 @@
 # Plan: separate the agent harness from the application it produced
 
-Status (2026-11-30): steps 0 to 3 are done (the evidence is kept, the scripts take `APP_DIR`, the application repository exists and its CI is green, the application is removed from this repository); steps 4 to 6 remain. The steps are separate pull requests.
+Status (2026-11-30): steps 0 to 5 are done (the evidence is kept, the scripts take `APP_DIR`, the application repository exists and its CI is green, the application is removed from this repository, both sides were checked from clean clones, the strategy repository names both). Step 6 is built in the pull request that changes this line: (a) done (redaction of the account name, a re-redaction tool and a test), (b) done (no token and no private repository named), (c) done (the feed is Apache-2.0 builds; `LICENSE` added), (d) the scan exists and finds the account name in the earlier commits of eleven transcripts: the history is rewritten or the repository is published from a clean export, which is decided by the owner before the repository is made public, (e) waits for the harness to be public. The steps are separate pull requests.
 
 ## Problem
 
