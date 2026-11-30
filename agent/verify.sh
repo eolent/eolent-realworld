@@ -5,7 +5,18 @@ set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 id="${1:?usage: agent/verify.sh <run-id>}"
 run="$root/agent/runs/$id"
-base="$(cat "$run/.base")"; work="$base/work"
+base="$(cat "$run/.base" 2>/dev/null || true)"
+# The folder the agent worked in is gone (a temporary folder, or accept.sh took the pointer away): the archive of the run brings it back.
+if [[ -z "$base" || ! -d "$base/work" ]]; then
+  [[ -f "$run/work.tar.gz" ]] || { echo "The work folder of $id is gone and there is no $run/work.tar.gz."; exit 1; }
+  # shellcheck disable=SC1091
+  source "$root/agent/lib/base.sh"
+  base="$(mktemp -d)/eolent-realworld-$id"
+  prepare_base "$root" "$base"
+  rmdir "$base/work"; tar -C "$base" -xzf "$run/work.tar.gz"
+  echo "Verifying $id from its archive, in $base"
+fi
+work="$base/work"
 stage="${id%%-*}"
 # shellcheck disable=SC1091
 source "$root/.cache/eolent-env.sh"
