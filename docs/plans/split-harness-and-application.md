@@ -74,7 +74,7 @@ Each is a pull request unless it says otherwise; each needs the previous one.
 
 - A test of `accept.sh` on a fixture run folder: the target receives the application and only the application (no `agent/`, no `.cache`, no `bin`, no `obj`), the sign-off is there, `ACCEPTED` names the commit, and a second accept of the same run changes nothing.
 - A test of `run.sh`'s seeding with a fixture `APP_DIR` (the stage run's folder holds the application's files and none of the harness's).
-- `shellcheck` on the changed scripts, as the harness already requires.
+- `bash -n` on the changed scripts, and `shellcheck` if the machine has it.
 - The scan before any publication: a list of strings (the operating-system user name, the private repository names, token prefixes) searched in the whole history of the application repository.
 
 ## Going public (not part of this plan)
