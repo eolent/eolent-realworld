@@ -1,6 +1,6 @@
 # Plan: separate the agent harness from the application it produced
 
-Status: plan, nothing moved (2026-11-29). The steps are separate pull requests; no repository is created or changed until this plan is merged and its open questions are answered.
+Status (2026-11-30): steps 0 to 3 are done (the evidence is kept, the scripts take `APP_DIR`, the application repository exists and its CI is green, the application is removed from this repository); steps 4 to 6 remain. The steps are separate pull requests.
 
 ## Problem
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copies the result of a verified run into the application repository (APP_DIR, else the sibling ../eolent-realworld-example-app, else this
-# repository while the application is still in it), on a branch stage/<stage>, committed with a sign-off. The run's evidence stays here under
+# Copies the result of a verified run into the application repository (APP_DIR, else the sibling ../eolent-realworld-example-app), on a branch
+# stage/<stage>, committed with a sign-off. The run's evidence stays here under
 # agent/runs/<id>/: the agent's FINDINGS.md and NOTES.md, the archive of the work folder, and ACCEPTED (the commit the application got).
 # Usage: agent/accept.sh <run-id>      (run agent/verify.sh first; nothing is pushed)
 set -euo pipefail
@@ -22,13 +22,8 @@ for f in FINDINGS.md NOTES.md; do [[ -f "$work/$f" && ! -f "$run/$f" ]] && cp "$
 cd "$app"
 git checkout -q -B "stage/$stage"
 git config core.ignorecase false   # the agent may rename files by case only; the file system here does not see the difference, git must
-if [[ "$app" == "$root" ]]; then
-  # the application is still in this repository: the harness's own files stay
-  rsync -a --delete --exclude /agent --exclude /build --exclude /.cache --exclude /.git --exclude /.github --exclude /.gitignore --exclude /PROVENANCE.md --exclude bin --exclude obj --exclude node_modules "$work/" "$app/"
-else
-  # a repository of its own: only the application is in it (the agent's FINDINGS.md and NOTES.md are part of its output and the guides refer to them); what the repository keeps of its own is left alone
-  rsync -a --delete --exclude /build --exclude /.github --exclude /.git --exclude /.gitignore --exclude /PROVENANCE.md --exclude bin --exclude obj --exclude node_modules --exclude .cache "$work/" "$app/"
-fi
+# only the application is in the repository (the agent's FINDINGS.md and NOTES.md are part of its output and the guides refer to them); what the repository keeps of its own is left alone
+rsync -a --delete --exclude /build --exclude /.github --exclude /.git --exclude /.gitignore --exclude /PROVENANCE.md --exclude bin --exclude obj --exclude node_modules --exclude .cache "$work/" "$app/"
 # the application's own ignore rules join the repository's
 touch "$app/.gitignore"
 if [[ -f "$work/.gitignore" ]]; then

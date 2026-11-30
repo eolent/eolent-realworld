@@ -22,7 +22,7 @@ prepare_base() {
 # archive_run <run folder> <base>: keeps what a later verification needs (the work folder without build output and dependencies) and the agent's own reports.
 archive_run() {
   local run="$1" base="$2" f
-  tar -C "$base" --exclude=bin --exclude=obj --exclude=node_modules --exclude=.git --exclude=.cache --exclude=dist -czf "$run/work.tar.gz" work
+  tar -C "$base" --exclude=bin --exclude=obj --exclude=node_modules --exclude=.git --exclude=.cache --exclude=dist --exclude=.dev -czf "$run/work.tar.gz" work
   for f in FINDINGS.md NOTES.md; do [[ -f "$base/work/$f" ]] && cp "$base/work/$f" "$run/$f"; done
   return 0
 }

@@ -1,6 +1,0 @@
-{
-  "Conduit.Accounts.Taken.Title": "Již obsazeno",
-  "Conduit.Accounts.Taken.Detail": "Hodnotu {field} má jiný účet.",
-  "Conduit.Accounts.InvalidCredentials.Title": "E-mailová adresa nebo heslo nejsou správné",
-  "Conduit.Accounts.LastModerator.Title": "Posledního moderátora nelze odebrat"
-}

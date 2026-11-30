@@ -1,6 +1,0 @@
-{
-  "Conduit.Accounts.Taken.Title": "Already taken",
-  "Conduit.Accounts.Taken.Detail": "The {field} belongs to another account.",
-  "Conduit.Accounts.InvalidCredentials.Title": "The e-mail address or the password is wrong",
-  "Conduit.Accounts.LastModerator.Title": "The last moderator cannot be demoted"
-}
