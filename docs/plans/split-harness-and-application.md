@@ -28,7 +28,7 @@ Two repositories, with one direction of dependency: the harness produces, the ap
 |---|---|---|
 | Name | `eolent/eolent-realworld` | `eolent/eolent-realworld-example-app` (RealWorld's own convention: `<framework>-realworld-example-app`) |
 | What it is | the experiment: inputs, scripts, evidence, reports | the product: RealWorld on Eolent, as built by the agent |
-| Visibility | private until the harness is generalised (see "Going public") | private at first; public when its own blockers are gone |
+| Visibility | private now; **will most probably become public** (decided 2026-11-29), so step 6 makes it publishable | private at first; public when its own blockers are gone |
 | Reader | the Eolent team, reviewers of the experiment | someone who wants to see or run a RealWorld implementation |
 
 ### What goes where
@@ -68,7 +68,8 @@ Each is a pull request unless it says otherwise; each needs the previous one.
 2. **Create the application repository** (not a pull request: a new repository). `git filter-repo` over a fresh clone with the application's paths; push `main` and the `stage/*` branches; set the repository up as the others are (DCO, auto-delete of head branches, registration with the review bot's repository gate); first pull request there: the application's `ci.yml` and a README that says which parts are the agent's. Nothing is public.
 3. **Remove the application from this repository.** One commit that deletes the application's paths and the application's workflows; this repository's README and the agent guide say where the application lives and how `accept.sh` finds it. The history stays.
 4. **Check both sides.** From clean clones: (a) in the application repository, CI is green; (b) in the harness, `agent/verify.sh` of a stored run (from its archive) passes, and `agent/accept.sh` of it into an empty `APP_DIR` produces a tree identical to the application repository's accepted commit; (c) no path exists in both repositories except the ones the table names as shared.
-5. **Update the references**: the strategy repository's plan and report name `eolent-realworld` for both; they say which, and link the application repository. The project memory is updated.
+5. **Update the references** (the strategy repository's plan and report; the project memory) as follows: the strategy repository's plan and report name `eolent-realworld` for both; they say which, and link the application repository. The project memory is updated.
+6. **Make the harness publishable** (it will most probably become public, so this is part of the plan, not a later wish; one or more pull requests, and the repository stays private until all of it is done): (a) the committed transcripts are redacted again with the redaction of `agent/lib/harness.py` extended to the operating-system user name and absolute paths (they leak in the output of `ls -l`), and the redaction is a test over a fixture; (b) the scripts and the workflow stop naming private repositories and the read token that fetches packages (`build/pack-eolent.sh`, `build/pack-kit.sh`, `agent-build.yml`): the pins name public repositories or take a feed folder; (c) the licence terms of `build/eolent-feed/` are decided (or the feed is replaced by published packages); (d) the history of the harness repository is scanned for the same strings as the application's, and if the scan fails the history is rewritten with `git filter-repo` text replacement or the repository is published from a clean export; (e) `PROVENANCE.md` of the application then links to the public evidence instead of saying it is private.
 
 ## Checks
 
@@ -79,12 +80,10 @@ Each is a pull request unless it says otherwise; each needs the previous one.
 
 ## Going public (not part of this plan)
 
-The application repository is the one that can be public. Its blockers, recorded earlier: the Eolent packages are not published, so it builds from a committed feed whose licence terms are undecided; the history scan above; and the RealWorld guide's expectation that the framework has at least 300 stars, which Eolent does not have, so the realistic route is a standalone repository like the other examples, announced in the RealWorld discussions. The harness becomes public only after it is generalised (the private repository names and the read token it uses to fetch packages) and its transcripts are redacted again; it may stay private. None of this is decided here.
+The application repository is the one that can be public. Its blockers, recorded earlier: the Eolent packages are not published, so it builds from a committed feed whose licence terms are undecided; the history scan above; and the RealWorld guide's expectation that the framework has at least 300 stars, which Eolent does not have, so the realistic route is a standalone repository like the other examples, announced in the RealWorld discussions. The harness will most probably become public too (decided 2026-11-29): step 6 lists what it needs first, which is the same kind of work as the application's (redacted transcripts, no private names, a decided licence for the feed, a clean history). The application can go public before it, and neither waits for the other. None of this is done by this plan's first five steps.
 
-## Open questions
+## Decisions (2026-11-29)
 
-1. The name of the application repository: `eolent-realworld-example-app` (the convention) or another?
-2. Keep the stage runs (rw1 to rw8) runnable, which needs `APP_DIR` as a seed, or retire them and keep only the full run? The plan keeps them, because they are cheap to keep and the evidence of each stage exists.
-3. History of the application repository: path-filtered history of every accepted stage (this plan), or one clean commit per accepted run?
-4. Should the run's `work` folder be archived into the harness repository (size), or only the evidence that exists today plus `FINDINGS.md` and `NOTES.md`?
-5. May the harness become public later, or does it stay private for good?
+Decided by the user: (1) the application repository is `eolent-realworld-example-app`; (2) the stage runs stay runnable; (3) the application repository gets the path-filtered history of every accepted stage, with a one-commit fallback if the history scan fails; (4) each run's `work` folder is archived, compressed, into the harness repository; (5) **the harness will most probably become public**, which adds step 6 and the redaction of the transcripts to this plan and removes the question of leaving it private for good.
+
+Nothing is left open in this plan.
