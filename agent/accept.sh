@@ -17,7 +17,7 @@ if [[ -z "$base" || ! -d "$base/work" ]]; then
 fi
 work="$base/work"
 app="$(resolve_app_dir "$root")"
-# the evidence stays in the harness
+# the harness keeps its own copy of the agent's reports with the run
 for f in FINDINGS.md NOTES.md; do [[ -f "$work/$f" && ! -f "$run/$f" ]] && cp "$work/$f" "$run/$f"; done
 cd "$app"
 git checkout -q -B "stage/$stage"
@@ -26,8 +26,8 @@ if [[ "$app" == "$root" ]]; then
   # the application is still in this repository: the harness's own files stay
   rsync -a --delete --exclude /agent --exclude /build --exclude /.cache --exclude /.git --exclude /.github --exclude /.gitignore --exclude /PROVENANCE.md --exclude bin --exclude obj --exclude node_modules "$work/" "$app/"
 else
-  # a repository of its own: only the application is in it; what it keeps of its own is left alone, and the agent's FINDINGS.md stays with the run
-  rsync -a --delete --exclude /build --exclude /.github --exclude /.git --exclude /.gitignore --exclude /PROVENANCE.md --exclude /FINDINGS.md --exclude bin --exclude obj --exclude node_modules --exclude .cache "$work/" "$app/"
+  # a repository of its own: only the application is in it (the agent's FINDINGS.md and NOTES.md are part of its output and the guides refer to them); what the repository keeps of its own is left alone
+  rsync -a --delete --exclude /build --exclude /.github --exclude /.git --exclude /.gitignore --exclude /PROVENANCE.md --exclude bin --exclude obj --exclude node_modules --exclude .cache "$work/" "$app/"
 fi
 # the application's own ignore rules join the repository's
 touch "$app/.gitignore"

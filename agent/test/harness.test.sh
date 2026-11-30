@@ -52,8 +52,8 @@ APP_DIR="$app" bash "$tmp/h/agent/accept.sh" rw9-TEST >/dev/null
 cd "$app"
 [[ "$(git branch --show-current)" == stage/rw9 ]] || fail "not on stage/rw9"
 [[ "$(cat src/A.cs)" == new ]] || fail "the application's file is not the run's"
-for gone in FINDINGS.md agent bin obj site/node_modules; do [[ ! -e "$gone" ]] || fail "$gone is in the application repository"; done
-[[ -f NOTES.md && -f RealWorld.slnx ]] || fail "NOTES.md or the solution is missing"
+for gone in agent bin obj site/node_modules; do [[ ! -e "$gone" ]] || fail "$gone is in the application repository"; done
+[[ -f NOTES.md && -f FINDINGS.md && -f RealWorld.slnx ]] || fail "NOTES.md, FINDINGS.md or the solution is missing"
 [[ -f build/b && -f .github/c ]] || fail "what the repository keeps of its own was removed"
 [[ -s build/oracle-files.txt ]] || fail "no oracle file list"
 grep -q 'agent/runs/rw9-TEST ' PROVENANCE.md || fail "no provenance line"
