@@ -5,6 +5,10 @@ set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 id="${1:?usage: agent/verify.sh <run-id>}"
 run="$root/agent/runs/$id"
+# what run.sh prepares in .cache/ (the pinned RealWorld files, the Eolent packages built from the pinned commits); both are no-ops when they are there, so a clean clone can verify a stored run
+"$root/build/fetch-realworld.sh" >/dev/null || exit 1
+"$root/build/pack-eolent.sh" >/dev/null || exit 1
+if [[ -f "$root/build/eolent-react-ref.txt" ]]; then "$root/build/pack-kit.sh" >/dev/null || exit 1; fi
 base="$(cat "$run/.base" 2>/dev/null || true)"
 # The folder the agent worked in is gone (a temporary folder, or accept.sh took the pointer away): the archive of the run brings it back.
 if [[ -z "$base" || ! -d "$base/work" ]]; then
