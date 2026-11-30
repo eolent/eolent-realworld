@@ -43,8 +43,9 @@ echo "$base" > "$run/.base"; echo '{ "run": "rw9-TEST", "steps": { "build": "pas
 echo "archive_run"
 archive_run "$run" "$base"
 [[ -f "$run/work.tar.gz" && -f "$run/FINDINGS.md" && -f "$run/NOTES.md" ]] || fail "the archive or the reports are missing"
-tar -tzf "$run/work.tar.gz" | grep -qE '/(bin|obj|node_modules|\.dev)(/|$)' && fail "build output is in the archive"
-tar -tzf "$run/work.tar.gz" | grep -q 'work/src/A.cs' || fail "the application is not in the archive"
+listing="$(tar -tzf "$run/work.tar.gz")"   # not piped into grep -q: grep ends early, tar gets SIGPIPE and pipefail fails the test
+grep -qE '/(bin|obj|node_modules|\.dev)(/|$)' <<< "$listing" && fail "build output is in the archive"
+grep -q 'work/src/A.cs' <<< "$listing" || fail "the application is not in the archive"
 
 rm -rf "$app/obj" "$app/web"
 echo "accept.sh"
