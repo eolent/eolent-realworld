@@ -11,7 +11,7 @@ This repository holds RealWorld ("Conduit") built on Eolent **by an agent**, fro
 | `verify.sh <id>` | Independent check of a run: build with warnings as errors, tests, manifest check, the Hurl files, a look for secrets. |
 | `accept.sh <id>` | Copies a verified run into this repository on a branch `stage/<stage>`, with a sign-off. |
 | `lib/harness.py` | Drives the client with a wall-clock limit, redacts the event stream, writes the metrics and the network audit. |
-| `runs/<id>/` | `prompt.md`, `PROVENANCE.md`, `transcript.jsonl` (redacted), `metrics.json`, `oracle.jsonl` (red to green), `network-audit.json`, `final-message.md`, `interventions.md`, `verify.json`. |
+| `runs/<id>/` | `prompt.md`, `PROVENANCE.md`, `transcript.jsonl` (redacted), `metrics.json`, `oracle.jsonl` (red to green), `network-audit.json`, `final-message.md`, `interventions.md`, `verify.json`; for the six full runs (rw9) also `FINDINGS.md` and `NOTES.md`, the agent's own report of where Eolent fell short and of its decisions, copied from the run's folder. |
 
 The raw event stream stays in `agent/raw/` on the machine that ran the agent (ignored by git).
 
