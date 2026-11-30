@@ -22,6 +22,12 @@ The raw event stream stays in `agent/raw/` on the machine that ran the agent (ig
 - **No hand edits.** A human writes the brief, reviews and accepts. If the agent cannot finish, the fix goes into Eolent in the repository that owns it and the stage is run again. An intervention (a hand edit of the application, or a hint the brief and Eolent's documents do not hold) is logged in `runs/<id>/interventions.md` with its reason and becomes a finding. Stages RW2 to RW8 may carry logged interventions; the accepted run (RW9) has none.
 - **Pins:** `build/eolent-dotnet-ref.txt` (the packages are built from this commit until they are on nuget.org), `build/realworld-ref.txt`. The Eolent packages, templates and tool are built into `.cache/` in a .NET template hive and NuGet cache of their own (`build/pack-eolent.sh`); nothing of the machine's own setup is touched.
 
+## Where the application is
+
+The harness and the application it produced are meant to be two repositories (the plan is `docs/plans/split-harness-and-application.md`). The scripts find the application's repository like this: `APP_DIR` when it is set, else the sibling folder `../eolent-realworld-example-app` when it exists, else this repository itself (the state before the split, in which the application is at the root). `run.sh` seeds a stage after rw1 from it, `accept.sh` commits a verified run into it on `stage/<stage>`, and `ship.sh` opens its pull request and, for a repository of its own, a pull request here with the run's evidence.
+
+Every run keeps, under `runs/<id>/`: `work.tar.gz` (the work folder without build output and dependencies, so that `verify.sh` can check the run again after the temporary folder is gone), `FINDINGS.md` and `NOTES.md` (the agent's own reports), and, after `accept.sh`, `ACCEPTED` (the application repository's commit). `archive-run.sh <id>` archives a run that was made before this. `agent/test/harness.test.sh` tests the scripts on fixtures.
+
 ## Run a stage
 
 ```bash

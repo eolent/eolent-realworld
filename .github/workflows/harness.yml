@@ -1,0 +1,23 @@
+name: Harness
+
+# The scripts that run, verify, accept and ship an agent run: syntax and the fixture tests (no agent, no Docker, no cost).
+on:
+  push:
+    branches: [main]
+    paths: ['agent/**', '.github/workflows/harness.yml']
+  pull_request:
+    paths: ['agent/**', '.github/workflows/harness.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: harness scripts
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax
+        run: for f in agent/*.sh agent/lib/*.sh agent/test/*.sh; do bash -n "$f"; done
+      - name: Fixture tests
+        run: agent/test/harness.test.sh

@@ -19,3 +19,6 @@ site/dist/
 deploy/nuget-feed/*.nupkg
 deploy/.check/
 deploy/.env.check
+
+# the pointer to a temporary folder is local to the machine that ran the agent
+agent/runs/*/.base
