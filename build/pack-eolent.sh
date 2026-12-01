@@ -13,12 +13,12 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cache="$root/.cache"
 ref=""; want_hub=""
 while [[ $# -gt 0 ]]; do
-  case "$1" in --dotnet) ref="${2:-}"; shift;; --hub) want_hub="${2:-}"; shift;; *) echo "Unknown argument $1."; exit 1;; esac
+  case "$1" in --dotnet) ref="${2:-}"; shift;; --hub) want_hub="${2:-}"; shift;; *) >&2 echo "Unknown argument $1."; exit 1;; esac
   shift
 done
 [[ -n "$ref" ]] || ref="$(tr -d '[:space:]' < "$root/build/eolent-dotnet-ref.txt")"
-[[ "$ref" =~ ^[0-9a-f]{40}$ ]] || { echo "The eolent-dotnet commit must be 40 characters (build/eolent-dotnet-ref.txt or --dotnet)."; exit 1; }
-[[ -z "$want_hub" || "$want_hub" =~ ^[0-9a-f]{40}$ ]] || { echo "--hub must be a 40 character commit."; exit 1; }
+[[ "$ref" =~ ^[0-9a-f]{40}$ ]] || { >&2 echo "The eolent-dotnet commit must be 40 characters (build/eolent-dotnet-ref.txt or --dotnet)."; exit 1; }
+[[ -z "$want_hub" || "$want_hub" =~ ^[0-9a-f]{40}$ ]] || { >&2 echo "--hub must be a 40 character commit."; exit 1; }
 src="$cache/eolent-dotnet"
 # .cache/eolent.built: what is built there ("source <dotnet> <hub>" or "published <version> <hub>", see build/install-eolent.sh)
 built="$(cat "$cache/eolent.built" 2>/dev/null || true)"
@@ -27,17 +27,17 @@ rm -rf "$src" "$cache/hub" "$cache/feed" "$cache/tools" "$cache/home" "$cache/pa
 mkdir -p "$cache"
 git clone -q "${EOLENT_DOTNET_SOURCE:-https://github.com/eolent/eolent-dotnet.git}" "$src"
 git -C "$src" checkout -q "$ref"
-[[ "$(git -C "$src" rev-parse HEAD)" == "$ref" ]] || { echo "Checked out $(git -C "$src" rev-parse HEAD), not $ref."; exit 1; }
+[[ "$(git -C "$src" rev-parse HEAD)" == "$ref" ]] || { >&2 echo "Checked out $(git -C "$src" rev-parse HEAD), not $ref."; exit 1; }
 hubref="$(tr -d '[:space:]' < "$src/build/hub-ref.txt")"
-[[ -z "$want_hub" || "$hubref" == "$want_hub" ]] || { echo "build/hub-ref.txt of eolent-dotnet $ref names the hub documents $hubref, not $want_hub."; exit 1; }
+[[ -z "$want_hub" || "$hubref" == "$want_hub" ]] || { >&2 echo "build/hub-ref.txt of eolent-dotnet $ref names the hub documents $hubref, not $want_hub."; exit 1; }
 git clone -q "${HUB_SOURCE:-https://github.com/eolent/eolent.git}" "$cache/hub"
 git -C "$cache/hub" checkout -q "$hubref"
-[[ "$(git -C "$cache/hub" rev-parse HEAD)" == "$hubref" ]] || { echo "Checked out the hub documents $(git -C "$cache/hub" rev-parse HEAD), not $hubref."; exit 1; }
+[[ "$(git -C "$cache/hub" rev-parse HEAD)" == "$hubref" ]] || { >&2 echo "Checked out the hub documents $(git -C "$cache/hub" rev-parse HEAD), not $hubref."; exit 1; }
 git -C "$cache/hub" rev-parse HEAD | sed 's/^/eolent\/eolent@/' > "$cache/hub/SOURCE.txt"
 export DOTNET_CLI_HOME="$cache/home" NUGET_PACKAGES="$cache/packages" DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 mkdir -p "$cache/feed" "$cache/home"
 version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$src/Directory.Build.props" | head -n 1)
-(cd "$src" && dotnet restore Eolent.sln >/dev/null && dotnet build Eolent.sln --no-restore -c Release -p:EolentHubPath="$cache/hub" >"$cache/pack.log" 2>&1 && dotnet pack Eolent.sln -c Release --no-build -p:EolentHubPath="$cache/hub" -o "$cache/feed" >>"$cache/pack.log" 2>&1) || { tail -n 30 "$cache/pack.log"; exit 1; }
+(cd "$src" && dotnet restore Eolent.sln >/dev/null && dotnet build Eolent.sln --no-restore -c Release -p:EolentHubPath="$cache/hub" >"$cache/pack.log" 2>&1 && dotnet pack Eolent.sln -c Release --no-build -p:EolentHubPath="$cache/hub" -o "$cache/feed" >>"$cache/pack.log" 2>&1) || { tail -n 30 "$cache/pack.log" >&2; exit 1; }
 dotnet new install "$src/templates/eolent-saas" "$src/templates/eolent-module" "$src/templates/eolent-web" >/dev/null
 # from a folder outside the repository: the application's own nuget.config maps sources and does not allow --add-source
 (cd "$(mktemp -d)" && dotnet tool install Eolent.Cli --tool-path "$cache/tools" --add-source "$cache/feed" --version "$version" >/dev/null && dotnet tool install dotnet-ef --tool-path "$cache/tools" >/dev/null)

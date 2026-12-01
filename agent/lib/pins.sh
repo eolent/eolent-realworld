@@ -7,13 +7,13 @@
 # A stored run's PROVENANCE.md says which:
 #   - "- Packages: published" or "- Packages: source". NO such line means source: that was the only mode when the 14 first runs were made, and their files are never edited.
 #   - "- Eolent: <version>, eolent-dotnet commit <sha>, hub documents commit <sha>[, eolent-react commit <sha>]"   (source)
-#   - "- Eolent: <version> from nuget.org and npm, hub documents commit <sha>"                                     (published)
+#   - "- Eolent: <version> from nuget.org and npm, hub documents commit <sha>", "- dotnet-ef: <version>"          (published)
 # No run before the switch recorded the eolent-react commit; build/pins/alpha.0.txt has one row per such run, with the commit derived from the history of the pin file. A run with neither
 # is refused: it is never verified against the pins of the working tree.
 
 # run_pins <root> <run folder>: prints mode=, version=, dotnet=, react=, hub= lines (react=none when the run had no web kit); returns 1 with a message on stderr when a pin is missing.
 run_pins() {
-  local root="$1" run="$2" prov="$2/PROVENANCE.md" id mode version dotnet="" react="" hub line row
+  local root="$1" run="$2" prov="$2/PROVENANCE.md" id mode version dotnet="" react="" hub line row ef
   id="$(basename "$run")"
   [[ -f "$prov" ]] || { echo "No $prov: the pins of $id are unknown." >&2; return 1; }
   mode="$(sed -nE 's/^- Packages: (published|source)[[:space:]]*$/\1/p' "$prov" | head -n 1)"
@@ -33,7 +33,9 @@ run_pins() {
       react="$(awk '{print $3}' <<< "$row")"
     fi
   fi
-  printf 'mode=%s\nversion=%s\ndotnet=%s\nreact=%s\nhub=%s\n' "$mode" "$version" "$dotnet" "$react" "$hub"
+  ef="$(sed -nE 's/^- dotnet-ef: ([0-9.]+).*/\1/p' "$prov" | head -n 1)"
+  if [[ "$mode" == published && -z "$ef" ]]; then echo "$prov records no dotnet-ef version." >&2; return 1; fi
+  printf 'mode=%s\nversion=%s\ndotnet=%s\nreact=%s\nhub=%s\nef=%s\n' "$mode" "$version" "$dotnet" "$react" "$hub" "$ef"
 }
 
 # pin_value <pins text> <key>
@@ -45,7 +47,7 @@ prepare_packages_for_run() {
   pins="$(run_pins "$root" "$run")" || return 1
   mode="$(pin_value "$pins" mode)"
   if [[ "$mode" == published ]]; then
-    "$root/build/install-eolent.sh" --version "$(pin_value "$pins" version)" --hub "$(pin_value "$pins" hub)" >/dev/null || return 1
+    "$root/build/install-eolent.sh" --version "$(pin_value "$pins" version)" --hub "$(pin_value "$pins" hub)" --ef "$(pin_value "$pins" ef)" >/dev/null || return 1
   else
     "$root/build/pack-eolent.sh" --dotnet "$(pin_value "$pins" dotnet)" --hub "$(pin_value "$pins" hub)" >/dev/null || return 1
     [[ "$(pin_value "$pins" react)" == none ]] || "$root/build/pack-kit.sh" --react "$(pin_value "$pins" react)" >/dev/null || return 1

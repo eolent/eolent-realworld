@@ -55,7 +55,7 @@ for d in full:
     pt = open(os.path.join(d, "PROVENANCE.md")).read() if os.path.exists(os.path.join(d, "PROVENANCE.md")) else ""
     mode = (re.search(r"^- Packages: (published|source)\s*$", pt, re.M) or [None, "source"])[1]
     # a verification that needed a second restore is not a clean one
-    retry = " (restore retried)" if v.get("restore_retries") else ""
+    retry = (" (restore retried, the retry failed too)" if steps.get("restore") != "pass" else " (restore retried)") if v.get("restore_retries") else ""
     iv = open(os.path.join(d, "interventions.md")).read().strip().startswith("None") if os.path.exists(os.path.join(d, "interventions.md")) else None
     out.append(f"| {rid} | {mode} | {(m.get('cost_usd') or 0):.2f} | {round((m.get('wall_seconds') or 0)/60)} | {m.get('turns')} | {m.get('tool_calls_total')} | {('all pass' if ok else 'failed: ' + failed) + retry} | {'none' if iv else 'see file'} |")
 n = len(full)

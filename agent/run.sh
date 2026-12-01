@@ -48,7 +48,7 @@ export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 DISABLE_TELEMETRY=1
 printf '{ "mcpServers": { "eolent": { "command": "%s", "args": ["mcp"] } } }\n' "$root/.cache/tools/eolent" > "$base/mcp.json"
 { echo "INPUTS: $inputs"; echo "STAGE: $stage"; echo "ORACLE FILES: $ORACLE_FILES"; [[ -n "$E2E_FILES" ]] && echo "E2E FILES: $E2E_FILES"; echo; cat "$root/agent/brief.md"; echo; cat "$root/agent/stages/$stage.md"
   if [[ "$EOLENT_FROM" == source ]]; then
-    printf '\n## Packages from source (this run only)\n\nThe Eolent packages of this run are built from commits and are not the published ones. The NuGet packages come from a local feed that is already on the restore path (`RestoreAdditionalProjectSources`). The kit packages (`@eolent/*`) are not taken from npm: the folder `$EOLENT_KIT` holds their tarballs; in the web project and in `site/` install them with `npm pkg set "dependencies.@eolent/<name>=file:<tarball>"` instead of from npm.\n'
+    printf '\n## Packages from source (this run only)\n\n**This section overrides the sentences above that say the kit comes from npm.** The Eolent packages of this run are built from commits and are not the published ones. The NuGet packages come from a local feed that is already on the restore path (`RestoreAdditionalProjectSources`). The kit packages (`@eolent/*`) are not taken from npm: the folder `$EOLENT_KIT` holds their tarballs; in the web project and in `site/` install them with `npm pkg set "dependencies.@eolent/<name>=file:<tarball>"` instead of from npm.\n'
   fi
 } > "$run/prompt.md"
 
@@ -62,8 +62,11 @@ printf '{ "mcpServers": { "eolent": { "command": "%s", "args": ["mcp"] } } }\n' 
   echo "- Packages: $EOLENT_FROM"
   if [[ "$EOLENT_FROM" == source ]]; then
     echo "- Eolent: $EOLENT_VERSION, eolent-dotnet commit $EOLENT_COMMIT, hub documents commit $EOLENT_HUB_COMMIT, eolent-react commit $(tr -d '[:space:]' < "$root/.cache/kit.built")"
+    echo "- Kit: tarballs of that commit (\$EOLENT_KIT), as the section 'Packages from source' of prompt.md says; the stage text's sentence about npm is overridden"
   else
     echo "- Eolent: $EOLENT_VERSION from nuget.org and npm, hub documents commit $EOLENT_HUB_COMMIT"
+    echo "- dotnet-ef: $EOLENT_DOTNET_EF"
+    echo "- Kit: from npm"
   fi
   echo "- RealWorld commit: $(cat "$root/build/realworld-ref.txt")"
   echo "- Repository commit the run started from: $(git -C "$root" rev-parse HEAD 2>/dev/null || echo none)"
