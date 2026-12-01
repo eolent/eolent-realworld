@@ -9,7 +9,7 @@
 #   - "- Eolent: <version>, eolent-dotnet commit <sha>, hub documents commit <sha>[, eolent-react commit <sha>]"   (source), and "- dotnet-ef: <version>" (runs made after the pin; the 14 first have none: the pin file's version is used)
 #   - "- Eolent: <version> from nuget.org and npm, hub documents commit <sha>", "- dotnet-ef: <version>"          (published)
 # No run before the switch recorded the eolent-react commit; build/pins/alpha.0.txt has one row per such run, with the commit derived from the history of the pin file. A run with neither
-# is refused: it is never verified against the pins of the working tree.
+# is refused: it is never verified against the pins of the working tree; the one exception is dotnet-ef: the 14 first runs recorded no version of it (and which version the agent had is not known), so a rebuild of one takes the version of build/dotnet-ef-version.txt; verify.sh never calls dotnet-ef, so this cannot change a verification result.
 
 # run_pins <root> <run folder>: prints mode=, version=, dotnet=, react=, hub= lines (react=none when the run had no web kit); returns 1 with a message on stderr when a pin is missing.
 run_pins() {
