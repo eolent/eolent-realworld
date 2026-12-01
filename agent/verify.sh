@@ -7,7 +7,7 @@ id="${1:?usage: agent/verify.sh <run-id>}"
 run="$root/agent/runs/$id"
 # what run.sh prepares in .cache/ (the pinned RealWorld files and the Eolent packages); both are no-ops when they are there, so a clean clone can verify a stored run.
 # The packages are the ones THE RUN was made with: mode and pins come from its PROVENANCE.md (and build/pins/alpha.0.txt for the eolent-react commit that no early run recorded), never from the
-# working tree: a run without a "Packages:" line is a source-mode run, built from the commits it names.
+# working tree (the one exception, the dotnet-ef version of the 14 first runs, is named in agent/lib/pins.sh): a run without a "Packages:" line is a source-mode run, built from the commits it names.
 # shellcheck disable=SC1091
 source "$root/agent/lib/pins.sh"; source "$root/agent/lib/restore.sh"
 "$root/build/fetch-realworld.sh" >/dev/null || exit 1

@@ -90,6 +90,14 @@ for d in "$repo"/agent/runs/*/; do
   [[ "$react" == "$(awk '{print $3}' <<< "$row")" ]] || fail "$rid: the react pin is not the one of the row"
 done
 [[ "$(grep -cE '^rw[0-9]-' "$repo/build/pins/alpha.0.txt")" == "$n" ]] || fail "build/pins/alpha.0.txt does not have exactly one row per stored run ($n)"
+echo "the react pins of the early runs match the history of the pin file (when the clone has it)"
+if [[ "$(git -C "$repo" rev-parse --is-shallow-repository 2>/dev/null)" == false ]]; then
+  for pair in "2562d33:9de540ec35fcc9d8aa89868da1cfb0994896b3aa" "9819da4:4d8eb5b9f257812de7a2fbb44488ba96df345e28"; do
+    c="${pair%%:*}"; want="${pair##*:}"
+    [[ "$(git -C "$repo" show "$c:build/eolent-react-ref.txt" 2>/dev/null | tr -d '[:space:]')" == "$want" ]] || fail "the history of build/eolent-react-ref.txt no longer says $c pinned $want (rewritten?): build/pins/alpha.0.txt documents it"
+    grep -q " $want " "$repo/build/pins/alpha.0.txt" || fail "no row of build/pins/alpha.0.txt uses $want"
+  done
+else echo "  (shallow clone: skipped)"; fi
 echo "the working tree's pin files do not change what a stored run resolves to"
 rid="$(basename "$(ls -d "$repo"/agent/runs/rw9-*/ | tail -n 1)")"
 before="$(run_pins "$repo" "$repo/agent/runs/$rid")"
