@@ -42,7 +42,7 @@ for stage, rid in accepted:
 out.append(f"| **sum** | | | **{tot['cost']:.2f}** | **{round(tot['sec']/60)}** | **{tot['turns']}** | **{tot['calls']}** |")
 out += ["", "Stage runs were allowed logged interventions; none was needed in the agent's work (see each `interventions.md`). Harness defects found by a run are listed in its `review.md` where there is one, and fixed in the repository's history.", ""]
 full = sorted(glob.glob(os.path.join(runs, "rw9-*")))
-out += ["## The full runs (rw9), from an empty folder", "", "| Run | Cost USD | Minutes | Turns | Tool calls | Verify | Interventions |", "|---|---|---|---|---|---|---|"]
+out += ["## The full runs (rw9), from an empty folder", "", "| Run | Packages | Cost USD | Minutes | Turns | Tool calls | Verify | Interventions |", "|---|---|---|---|---|---|---|---|"]
 passes = 0
 for d in full:
     rid = os.path.basename(d)
@@ -51,8 +51,13 @@ for d in full:
     ok = bool(steps) and all(x == "pass" for x in steps.values())
     passes += ok
     failed = ", ".join(k for k, x in steps.items() if x != "pass") or "-"
+    # a PROVENANCE.md without a "Packages:" line is a source-mode run (the only mode before the packages were published)
+    pt = open(os.path.join(d, "PROVENANCE.md")).read() if os.path.exists(os.path.join(d, "PROVENANCE.md")) else ""
+    mode = (re.search(r"^- Packages: (published|source)\s*$", pt, re.M) or [None, "source"])[1]
+    # a verification that needed a second restore is not a clean one
+    retry = (" (restore retried, the retry failed too)" if steps.get("restore") != "pass" else " (restore retried)") if v.get("restore_retries") else ""
     iv = open(os.path.join(d, "interventions.md")).read().strip().startswith("None") if os.path.exists(os.path.join(d, "interventions.md")) else None
-    out.append(f"| {rid} | {(m.get('cost_usd') or 0):.2f} | {round((m.get('wall_seconds') or 0)/60)} | {m.get('turns')} | {m.get('tool_calls_total')} | {'all pass' if ok else 'failed: ' + failed} | {'none' if iv else 'see file'} |")
+    out.append(f"| {rid} | {mode} | {(m.get('cost_usd') or 0):.2f} | {round((m.get('wall_seconds') or 0)/60)} | {m.get('turns')} | {m.get('tool_calls_total')} | {('all pass' if ok else 'failed: ' + failed) + retry} | {'none' if iv else 'see file'} |")
 n = len(full)
 out += ["", f"**Pass rate: {passes} of {n} full runs passed every verify step.**" if n else "No full run yet.", ""]
 if n > 1:

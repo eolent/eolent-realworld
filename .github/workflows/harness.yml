@@ -4,9 +4,9 @@ name: Harness
 on:
   push:
     branches: [main]
-    paths: ['agent/**', '.github/workflows/harness.yml']
+    paths: ['agent/**', 'build/**', '.github/workflows/harness.yml']
   pull_request:
-    paths: ['agent/**', '.github/workflows/harness.yml']
+    paths: ['agent/**', 'build/**', '.github/workflows/harness.yml']
 
 permissions:
   contents: read
@@ -18,6 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Syntax
-        run: for f in agent/*.sh agent/lib/*.sh agent/test/*.sh; do bash -n "$f"; done
+        run: for f in agent/*.sh agent/lib/*.sh agent/test/*.sh build/*.sh; do bash -n "$f"; done
       - name: Fixture tests
         run: agent/test/harness.test.sh

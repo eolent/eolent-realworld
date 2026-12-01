@@ -1,14 +1,17 @@
 name: agent-build
 
 # Repeats the full run of the agent (stage rw9) from an empty folder and reports the pass rate. It costs money and the agent is not deterministic, so it is never a merge gate: run it by hand.
-# Needs the secret ANTHROPIC_API_KEY (the client). The Eolent packages are built from the pinned commits of the public repositories (build/*-ref.txt);
-# a repository that cannot be cloned anonymously can be given as the secrets EOLENT_DOTNET_SOURCE, EOLENT_REACT_SOURCE and HUB_SOURCE (full clone URLs), which win over the defaults.
+# Needs the secret ANTHROPIC_API_KEY (the client). The Eolent packages are the published ones (build/eolent-version.txt; EOLENT_FROM=published is the default of the scripts).
+# For a run from source (EOLENT_FROM=source: the commits of build/*-ref.txt) a repository that cannot be cloned anonymously can be given as the secrets EOLENT_DOTNET_SOURCE, EOLENT_REACT_SOURCE and HUB_SOURCE (full clone URLs), which win over the defaults.
 on:
   workflow_dispatch:
     inputs:
       runs:
         description: "How many full runs"
         default: "3"
+      from:
+        description: "The Eolent packages: published (nuget.org and npm) or source (the commits of build/*-ref.txt)"
+        default: "published"
 
 permissions:
   contents: read
@@ -35,6 +38,7 @@ jobs:
       - name: Replay
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EOLENT_FROM: ${{ inputs.from }}
           EOLENT_DOTNET_SOURCE: ${{ secrets.EOLENT_DOTNET_SOURCE }}
           EOLENT_REACT_SOURCE: ${{ secrets.EOLENT_REACT_SOURCE }}
           HUB_SOURCE: ${{ secrets.HUB_SOURCE }}
