@@ -14,7 +14,7 @@ cp -R "$repo/build/pins" "$tmp/h/build/"; cp "$repo"/build/*.sh "$repo"/build/*.
 mkdir -p "$tmp/h/agent/runs"
 git -C "$tmp/h" init -q
 # shellcheck disable=SC1091
-source "$tmp/h/agent/lib/app-dir.sh"; source "$tmp/h/agent/lib/base.sh"; source "$tmp/h/agent/lib/pins.sh"
+source "$tmp/h/agent/lib/app-dir.sh"; source "$tmp/h/agent/lib/base.sh"; source "$tmp/h/agent/lib/pins.sh"; source "$tmp/h/agent/lib/restore.sh"
 
 echo "resolve_app_dir"
 mkdir -p "$tmp/other"
@@ -180,6 +180,20 @@ rm -rf "$tmp/h/.cache"; rm -rf "$fx/hub/conformance"; git -C "$fx/hub" add -A; g
 err="$(PATH="$fx/bin:$PATH" bash "$tmp/h/build/install-eolent.sh" --version 0.1.0-alpha.1 --hub "$nocf" 2>&1 >/dev/null || true)"
 grep -q "no conformance folder" <<< "$err" || fail "published mode accepted hub documents without the conformance suite, or did not say why on stderr"
 unset EOLENT_DOTNET_SOURCE HUB_SOURCE EOLENT_REACT_SOURCE
+
+echo "restore_with_retry (stand-in dotnet that fails the first restore)"
+rb="$tmp/restorebin"; mkdir -p "$rb"
+printf '#!/usr/bin/env bash\necho "$*" >> "%s/restore.calls"\nn=$(wc -l < "%s/restore.calls")\n[[ "$n" -ge "${FAIL_UNTIL:-2}" ]]\n' "$rb" "$rb" > "$rb/dotnet"; chmod +x "$rb/dotnet"
+: > "$rb/restore.calls"; restore_retries=0
+(PATH="$rb:$PATH" FAIL_UNTIL=1 restore_with_retry x.slnx >/dev/null) || fail "a restore that works the first time failed"
+[[ "$(wc -l < "$rb/restore.calls" | tr -d ' ')" == 1 ]] || fail "a restore that works was tried twice"
+: > "$rb/restore.calls"; PATH="$rb:$PATH" FAIL_UNTIL=2 restore_with_retry x.slnx >/dev/null || fail "a restore that works on the second try failed"
+[[ "$restore_retries" == 1 ]] || fail "restore_retries is $restore_retries after a retried restore"
+[[ "$(wc -l < "$rb/restore.calls" | tr -d ' ')" == 2 ]] || fail "the restore was not tried exactly twice"
+: > "$rb/restore.calls"; restore_retries=0; PATH="$rb:$PATH" FAIL_UNTIL=9 restore_with_retry x.slnx >/dev/null && fail "a restore that fails twice passed"
+[[ "$restore_retries" == 1 && "$(wc -l < "$rb/restore.calls" | tr -d ' ')" == 2 ]] || fail "a restore that fails twice was not tried exactly twice with restore_retries 1"
+grep -q 'step restore restore_with_retry' "$repo/agent/verify.sh" || fail "verify.sh does not use restore_with_retry"
+grep -q '"restore_retries": %s' "$repo/agent/verify.sh" || fail "verify.sh does not write restore_retries to verify.json"
 
 echo "report marks the mode and a retried restore"
 mkdir -p "$tmp/h/agent/runs/rw9-20990101T000000Z"

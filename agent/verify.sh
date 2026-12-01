@@ -9,7 +9,7 @@ run="$root/agent/runs/$id"
 # The packages are the ones THE RUN was made with: mode and pins come from its PROVENANCE.md (and build/pins/alpha.0.txt for the eolent-react commit that no early run recorded), never from the
 # working tree: a run without a "Packages:" line is a source-mode run, built from the commits it names.
 # shellcheck disable=SC1091
-source "$root/agent/lib/pins.sh"
+source "$root/agent/lib/pins.sh"; source "$root/agent/lib/restore.sh"
 "$root/build/fetch-realworld.sh" >/dev/null || exit 1
 prepare_packages_for_run "$root" "$run" || exit 1
 base="$(cat "$run/.base" 2>/dev/null || true)"
@@ -42,10 +42,8 @@ secrets() {
   # no private key, no JWT, no password literal outside tests and development settings
   ! git grep --no-index -nE "BEGIN (RSA |EC )?PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\." -- . ':!*.md' ':!*Tests*' ':!tests/' 2>/dev/null
 }
-# nuget.org times out now and then on a first restore: it is tried a second time, and a verification that needed it says so (restore_retries in verify.json), so it is not counted as a clean one
-restore_retries=0
-restore_step() { dotnet restore "$sln" && return 0; restore_retries=1; echo "The restore failed; trying once more."; dotnet restore "$sln"; }
-step restore restore_step
+# the first restore is tried twice (agent/lib/restore.sh); restore_retries goes to verify.json
+step restore restore_with_retry "$sln"
 step build dotnet build "$sln" --no-restore -c Release -warnaserror
 # the application starts with dev/up.sh (PostgreSQL and the host); tests that need the database expect it up
 bash dev/up.sh >"$run/verify-up.log" 2>&1 || { results+=("\"up\": \"fail\""); overall=1; }

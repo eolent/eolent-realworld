@@ -61,7 +61,8 @@ printf '{ "mcpServers": { "eolent": { "command": "%s", "args": ["mcp"] } } }\n' 
   echo "- Model: $model (budget limit $budget USD, wall-clock limit $timeout s)"
   echo "- Packages: $EOLENT_FROM"
   if [[ "$EOLENT_FROM" == source ]]; then
-    echo "- Eolent: $EOLENT_VERSION, eolent-dotnet commit $EOLENT_COMMIT, hub documents commit $EOLENT_HUB_COMMIT, eolent-react commit $(tr -d '[:space:]' < "$root/.cache/kit.built")"
+    echo "- Eolent: $EOLENT_VERSION, eolent-dotnet commit $EOLENT_COMMIT, hub documents commit $EOLENT_HUB_COMMIT, eolent-react commit $(tr -d '[:space:]' < "$root/.cache/kit.built" 2>/dev/null || echo none)"
+    echo "- dotnet-ef: $EOLENT_DOTNET_EF"
     echo "- Kit: tarballs of that commit (\$EOLENT_KIT), as the section 'Packages from source' of prompt.md says; the stage text's sentence about npm is overridden"
   else
     echo "- Eolent: $EOLENT_VERSION from nuget.org and npm, hub documents commit $EOLENT_HUB_COMMIT"

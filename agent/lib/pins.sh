@@ -6,7 +6,7 @@
 #
 # A stored run's PROVENANCE.md says which:
 #   - "- Packages: published" or "- Packages: source". NO such line means source: that was the only mode when the 14 first runs were made, and their files are never edited.
-#   - "- Eolent: <version>, eolent-dotnet commit <sha>, hub documents commit <sha>[, eolent-react commit <sha>]"   (source)
+#   - "- Eolent: <version>, eolent-dotnet commit <sha>, hub documents commit <sha>[, eolent-react commit <sha>]"   (source), and "- dotnet-ef: <version>" (runs made after the pin; the 14 first have none: the pin file's version is used)
 #   - "- Eolent: <version> from nuget.org and npm, hub documents commit <sha>", "- dotnet-ef: <version>"          (published)
 # No run before the switch recorded the eolent-react commit; build/pins/alpha.0.txt has one row per such run, with the commit derived from the history of the pin file. A run with neither
 # is refused: it is never verified against the pins of the working tree.
@@ -49,7 +49,8 @@ prepare_packages_for_run() {
   if [[ "$mode" == published ]]; then
     "$root/build/install-eolent.sh" --version "$(pin_value "$pins" version)" --hub "$(pin_value "$pins" hub)" --ef "$(pin_value "$pins" ef)" >/dev/null || return 1
   else
-    "$root/build/pack-eolent.sh" --dotnet "$(pin_value "$pins" dotnet)" --hub "$(pin_value "$pins" hub)" >/dev/null || return 1
+    local ef; ef="$(pin_value "$pins" ef)"
+    "$root/build/pack-eolent.sh" --dotnet "$(pin_value "$pins" dotnet)" --hub "$(pin_value "$pins" hub)" ${ef:+--ef "$ef"} >/dev/null || return 1
     [[ "$(pin_value "$pins" react)" == none ]] || "$root/build/pack-kit.sh" --react "$(pin_value "$pins" react)" >/dev/null || return 1
   fi
 }

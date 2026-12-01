@@ -11,6 +11,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in --react) ref="${2:-}"; shift;; *) >&2 echo "Unknown argument $1."; exit 1;; esac
   shift
 done
+[[ -n "$ref" || -f "$root/build/eolent-react-ref.txt" ]] || { >&2 echo "Source mode needs the eolent-react commit: build/eolent-react-ref.txt is missing (or pass --react)."; exit 1; }
 [[ -n "$ref" ]] || ref="$(tr -d '[:space:]' < "$root/build/eolent-react-ref.txt")"
 [[ "$ref" =~ ^[0-9a-f]{40}$ ]] || { >&2 echo "The eolent-react commit must be 40 characters (build/eolent-react-ref.txt or --react)."; exit 1; }
 if [[ "$(cat "$cache/kit.built" 2>/dev/null || true)" == "$ref" ]] && compgen -G "$cache/kit/*.tgz" >/dev/null; then echo "The kit $ref is already built in $cache/kit."; exit 0; fi

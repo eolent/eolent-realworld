@@ -4,6 +4,11 @@
 # build/eolent-react-ref.txt and each run's start time: rw1 to rw4 had no web kit (the pin file did not exist yet), so `none`; rw5 to rw8 and the three baseline
 # runs of 2026-11-27/28 used 9de540e (pinned 2026-11-27 20:05 UTC, before rw5 started; the commit before the fix of eolent-react #79); the three rerun runs of
 # 2026-11-28 used 4d8eb5b (pinned 2026-11-28 18:58 UTC, before the first of them started).
+# To re-check the react column (run from a clone of this repository; the commits below are in its history):
+#   git log --format='%h %aI %s' -- build/eolent-react-ref.txt                 -> 2562d33 2026-11-27T21:05:34+01:00 (9de540e) and 9819da4 2026-11-28T19:58:28+01:00 (4d8eb5b)
+#   git show 2562d33:build/eolent-react-ref.txt ; git show 9819da4:build/eolent-react-ref.txt   -> the full commits in the rows below
+#   the start time of a run is in its folder name (rw5-20261127T200604Z started 2026-11-27 20:06:04 UTC, 30 seconds after the first pin was committed at 20:05:34 UTC; every run used the pin in force when it started)
+#   gh api repos/eolent/eolent-react/commits/<commit> --jq .sha                -> both commits exist
 # Runs made from now on record every pin in their PROVENANCE.md and need no row here.
 rw1-20261127T184719Z 70ce2491455fa823a24758e3b057e4af99e1c384 none c25765a95ad6f25b7268400e55d6269927331ae9 4248dbe042138a357578c15a655a38c12abba353
 rw2-20261127T192416Z 70ce2491455fa823a24758e3b057e4af99e1c384 none c25765a95ad6f25b7268400e55d6269927331ae9 4248dbe042138a357578c15a655a38c12abba353
