@@ -5,10 +5,13 @@ set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 id="${1:?usage: agent/verify.sh <run-id>}"
 run="$root/agent/runs/$id"
-# what run.sh prepares in .cache/ (the pinned RealWorld files, the Eolent packages built from the pinned commits); both are no-ops when they are there, so a clean clone can verify a stored run
+# what run.sh prepares in .cache/ (the pinned RealWorld files and the Eolent packages); both are no-ops when they are there, so a clean clone can verify a stored run.
+# The packages are the ones THE RUN was made with: mode and pins come from its PROVENANCE.md (and build/pins/alpha.0.txt for the eolent-react commit that no early run recorded), never from the
+# working tree: a run without a "Packages:" line is a source-mode run, built from the commits it names.
+# shellcheck disable=SC1091
+source "$root/agent/lib/pins.sh"
 "$root/build/fetch-realworld.sh" >/dev/null || exit 1
-"$root/build/pack-eolent.sh" >/dev/null || exit 1
-if [[ -f "$root/build/eolent-react-ref.txt" ]]; then "$root/build/pack-kit.sh" >/dev/null || exit 1; fi
+prepare_packages_for_run "$root" "$run" || exit 1
 base="$(cat "$run/.base" 2>/dev/null || true)"
 # The folder the agent worked in is gone (a temporary folder, or accept.sh took the pointer away): the archive of the run brings it back.
 if [[ -z "$base" || ! -d "$base/work" ]]; then
@@ -39,7 +42,10 @@ secrets() {
   # no private key, no JWT, no password literal outside tests and development settings
   ! git grep --no-index -nE "BEGIN (RSA |EC )?PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\." -- . ':!*.md' ':!*Tests*' ':!tests/' 2>/dev/null
 }
-step restore dotnet restore "$sln"
+# nuget.org times out now and then on a first restore: it is tried a second time, and a verification that needed it says so (restore_retries in verify.json), so it is not counted as a clean one
+restore_retries=0
+restore_step() { dotnet restore "$sln" && return 0; restore_retries=1; echo "The restore failed; trying once more."; dotnet restore "$sln"; }
+step restore restore_step
 step build dotnet build "$sln" --no-restore -c Release -warnaserror
 # the application starts with dev/up.sh (PostgreSQL and the host); tests that need the database expect it up
 bash dev/up.sh >"$run/verify-up.log" 2>&1 || { results+=("\"up\": \"fail\""); overall=1; }
@@ -59,6 +65,6 @@ sitecheck() { (cd site && { [ -d node_modules ] || npm ci --no-audit --no-fund; 
 [[ -f deploy/check.sh && "$stage" > "rw7" ]] && step compose env RW_INPUTS="$base/inputs" ORACLE_APP="$work" ORACLE_FILES="$ORACLE_FILES" bash deploy/check.sh
 bash dev/down.sh >"$run/verify-down.log" 2>&1 || true
 step secrets secrets
-printf '{ "run": "%s", "at": "%s", "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"
+printf '{ "run": "%s", "at": "%s", "restore_retries": %s, "steps": { %s } }\n' "$id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$restore_retries" "$(IFS=,; echo "${results[*]}")" > "$run/verify.json"
 cat "$run/verify.json"
 exit $overall

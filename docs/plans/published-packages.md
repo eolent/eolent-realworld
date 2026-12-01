@@ -1,6 +1,6 @@
 # Plan: move the harness and the application to the published Eolent packages
 
-Status (2026-12-01): proposed. Nothing in this plan is built; the pull request that adds this file is the plan only.
+Status (2026-12-01): step 1 is done (`eolent-realworld-example-app` #2 merged: no source change was needed). Step 2 is built in the pull request that changes this line; where it differs from the text below, the difference is listed under "What step 2 did differently". Steps 3 to 5 are not done.
 
 ## Problem
 
@@ -88,3 +88,12 @@ The new accepted run is an application built from the published packages, which 
 ## Outside this plan
 
 The README of `eolent-react` was brought up to date for the alpha by pull requests of that repository that are already merged; nothing here depends on it. Whether the tutorial of `eolent-dotnet` still describes the kit as unpublished is checked in step 2, when the stage text is written.
+
+## What step 2 did differently
+
+- **The restore retry is recorded in `verify.json` (`restore_retries`), not in `PROVENANCE.md`.** A run's `PROVENANCE.md` is written when the run starts, before any verification, and re-verifying a stored run must not edit it. `report.py` marks a run whose verification needed the retry as "restore retried".
+- **The network audit needed no change:** `ALLOWED_HOSTS` in `agent/lib/harness.py` already lists nuget.org, registry.npmjs.org and npmjs.com (the agent's own restore and install reach them), and nothing was added.
+- **The conformance suite stays on the hub clone in published mode, and the install stops if the hub documents have no `conformance` folder** (the published tool carries the hub's `docs/` and `spec/` only).
+- **Source mode tells the agent about the tarballs in the prompt, not in the stage texts.** The stage texts now describe the published install; a source-mode run gets a short section appended to `prompt.md` that says the kit is tarballs in `$EOLENT_KIT`, so the prompt of every run still says exactly what the agent was told.
+- **Pins live in one place for the stored runs:** `build/pins/alpha.0.txt` (one row per run). `agent/lib/pins.sh` resolves a run's mode and pins; `PROVENANCE.md` of a new run records `Packages: published|source` and every pin.
+

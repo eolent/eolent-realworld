@@ -7,7 +7,7 @@ The **application the agent built is not here.** It is in [`eolent/eolent-realwo
 | Where | What |
 |---|---|
 | `agent/brief.md`, `agent/stages/` | the input to the agent: the brief, the stage texts and their Hurl and Playwright file lists |
-| `build/*-ref.txt`, `build/eolent-feed/`, `build/fetch-realworld.sh`, `build/pack-*.sh` | the pins of the RealWorld files and of the Eolent packages, and the committed feed |
+| `build/eolent-version.txt`, `build/hub-ref.txt`, `build/*-ref.txt`, `build/pins/`, `build/fetch-realworld.sh`, `build/install-eolent.sh`, `build/pack-*.sh` | the pins of the RealWorld files and of the Eolent packages (the published version; the commits of the same release for source mode; the pins of the stored runs), and the scripts that install or build them |
 | `agent/*.sh`, `agent/lib/` | the scripts that run, verify, accept and report a run |
 | `agent/runs/<id>/` | the evidence of each run: transcript, oracle history, verify logs, metrics, final message, the agent's `FINDINGS.md` and `NOTES.md`, and `work.tar.gz` (the work folder, so a run can be verified again) |
 | `agent/REPORT.md`, `agent/RERUN-2026-11-29.md` | what the runs say: cost, time, turns, verify, findings |

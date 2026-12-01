@@ -20,14 +20,14 @@ Stage runs were allowed logged interventions; none was needed in the agent's wor
 
 ## The full runs (rw9), from an empty folder
 
-| Run | Cost USD | Minutes | Turns | Tool calls | Verify | Interventions |
-|---|---|---|---|---|---|---|
-| rw9-20261127T225115Z | 27.17 | 66 | 235 | 234 | all pass | none |
-| rw9-20261128T000024Z | 26.34 | 57 | 240 | 239 | failed: secrets | none |
-| rw9-20261128T010101Z | 26.75 | 63 | 212 | 211 | all pass | none |
-| rw9-20261128T190235Z | 23.53 | 67 | 228 | 227 | all pass | none |
-| rw9-20261128T201246Z | 26.24 | 63 | 220 | 219 | all pass | none |
-| rw9-20261128T211924Z | 25.23 | 59 | 219 | 218 | all pass | none |
+| Run | Packages | Cost USD | Minutes | Turns | Tool calls | Verify | Interventions |
+|---|---|---|---|---|---|---|---|
+| rw9-20261127T225115Z | source | 27.17 | 66 | 235 | 234 | all pass | none |
+| rw9-20261128T000024Z | source | 26.34 | 57 | 240 | 239 | failed: secrets | none |
+| rw9-20261128T010101Z | source | 26.75 | 63 | 212 | 211 | all pass | none |
+| rw9-20261128T190235Z | source | 23.53 | 67 | 228 | 227 | all pass | none |
+| rw9-20261128T201246Z | source | 26.24 | 63 | 220 | 219 | all pass | none |
+| rw9-20261128T211924Z | source | 25.23 | 59 | 219 | 218 | all pass | none |
 
 **Pass rate: 5 of 6 full runs passed every verify step.**
 
