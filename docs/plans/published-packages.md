@@ -4,6 +4,14 @@ Status (2026-12-01): step 1 is done (`eolent-realworld-example-app` #2 merged: n
 
 ## Problem
 
+> **Status (2026-12-02).** This plan was written for `0.1.0-alpha.1`; every `0.1.0-alpha.1` below describes the pin at the time of the plan. Newer versions were published on 2026-12-02: `0.1.0-alpha.2` (it fixes the template package: `Dockerfile` and `Caddyfile` were packed as folders) and then `0.2.0-alpha.1` (the kernel without the sales modules). A generated web project pins `@eolent/*` to the version of the tool, so new runs start from the latest: `build/eolent-version.txt` holds `0.2.0-alpha.1` after this change, and the source-mode pins (`build/eolent-dotnet-ref.txt`, `build/eolent-react-ref.txt`) are the `v0.2.0-alpha.1` tag commits of the two repositories (`3d7b6bd`, `2999c17`), so both modes run the same code. The hub pin (`build/hub-ref.txt`) is `90c4c97`, the hub commit whose documents that release carries (before: `c507ba4`). What the move rests on, each checkable outside this repository:
+>
+> - the [`0.2.0-alpha.1` section of the `eolent-dotnet` CHANGELOG](https://github.com/eolent/eolent-dotnet/blob/v0.2.0-alpha.1/CHANGELOG.md) (tag `v0.2.0-alpha.1`, commit `3d7b6bd`), read for breaking changes before this pin moved: read it yourself, the verdict is not repeated here;
+> - [`build/hub-ref.txt` at that tag](https://github.com/eolent/eolent-dotnet/blob/v0.2.0-alpha.1/build/hub-ref.txt), the hub commit `90c4c97` pinned here;
+> - the example application's move to the same version, with what was checked by hand and what was left to CI, is [eolent-realworld-example-app#3](https://github.com/eolent/eolent-realworld-example-app/pull/3) (open when this note was written).
+>
+> Where the steps stand: step 1 (the application on published packages) merged as example-app#2; step 2 (the harness) merged as #20 of the previous, now private, repository (`eolent-realworld-archive`); step 3 has its probe run done (one run, on alpha.1) and its three baseline runs open, they start only on the user's yes; steps 4 and 5 are open. The stored runs keep the pins they recorded.
+
 `eolent-dotnet` and `eolent-react` published `0.1.0-alpha.1` on 2026-12-01 (the `Eolent.*` packages, `Eolent.Templates` and the `eolent` tool on nuget.org; `@eolent/*` on npm). Everything in the two RealWorld repositories was made while the packages were not published, and still says so:
 
 | Where | What is stale |
