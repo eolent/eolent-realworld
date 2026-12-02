@@ -4,6 +4,8 @@ Status (2026-12-01): step 1 is done (`eolent-realworld-example-app` #2 merged: n
 
 ## Problem
 
+> **Status (2026-12-02).** This plan was written for `0.1.0-alpha.1`, and every `0.1.0-alpha.1` below describes the pin at the time of the plan. The pin is now `0.1.0-alpha.2` (`build/eolent-version.txt`; the example application's `EolentVersion` and `@eolent/*` versions in `eolent-realworld-example-app`): alpha.2 fixes the template package (`Dockerfile` and `Caddyfile` were packed as folders), and a generated web project pins `@eolent/*` to the version of the tool. The alpha.2 changelog of `eolent-dotnet` lists no breaking change, so the application needs no source change; `PROVENANCE.md` of the example application records the step. The stored runs keep the pins they recorded.
+
 `eolent-dotnet` and `eolent-react` published `0.1.0-alpha.1` on 2026-12-01 (the `Eolent.*` packages, `Eolent.Templates` and the `eolent` tool on nuget.org; `@eolent/*` on npm). Everything in the two RealWorld repositories was made while the packages were not published, and still says so:
 
 | Where | What is stale |
