@@ -5,8 +5,8 @@ on:
   push:
     branches: [main]
     paths: ['agent/**', 'build/**', '.github/workflows/harness.yml']
+  # No path filter on pull requests: the check "harness scripts" is required by the ruleset of main, and a required check that a pull request does not start (a documents-only change) can never pass.
   pull_request:
-    paths: ['agent/**', 'build/**', '.github/workflows/harness.yml']
 
 permissions:
   contents: read
