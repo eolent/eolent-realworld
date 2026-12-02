@@ -10,7 +10,7 @@ Status (2026-12-01): step 1 is done (`eolent-realworld-example-app` #2 merged: n
 > - [`build/hub-ref.txt` at that tag](https://github.com/eolent/eolent-dotnet/blob/v0.2.0-alpha.1/build/hub-ref.txt), the hub commit `90c4c97` pinned here;
 > - the example application's move to the same version, with what was checked by hand and what was left to CI, is [eolent-realworld-example-app#3](https://github.com/eolent/eolent-realworld-example-app/pull/3) (open when this note was written).
 >
-> Where the steps stand: step 1 (the application on published packages) merged as example-app#2; step 2 (the harness) merged as #20; step 3 has its probe run done (one run, on alpha.1) and its three baseline runs open, they start only on the user's yes; steps 4 and 5 are open. The stored runs keep the pins they recorded.
+> Where the steps stand: step 1 (the application on published packages) merged as example-app#2; step 2 (the harness) merged as #20 of the previous, now private, repository (`eolent-realworld-archive`); step 3 has its probe run done (one run, on alpha.1) and its three baseline runs open, they start only on the user's yes; steps 4 and 5 are open. The stored runs keep the pins they recorded.
 
 `eolent-dotnet` and `eolent-react` published `0.1.0-alpha.1` on 2026-12-01 (the `Eolent.*` packages, `Eolent.Templates` and the `eolent` tool on nuget.org; `@eolent/*` on npm). Everything in the two RealWorld repositories was made while the packages were not published, and still says so:
 
